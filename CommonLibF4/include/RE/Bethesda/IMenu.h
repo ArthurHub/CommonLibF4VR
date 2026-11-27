@@ -816,7 +816,7 @@ namespace RE
 		static void ExecuteCommand(const char* a_command)
 		{
 			using func_t = decltype(&Console::ExecuteCommand);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1061864, 2248537) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1061864, 2248537) };  // VR: tested
 			return func(a_command);
 		}
 

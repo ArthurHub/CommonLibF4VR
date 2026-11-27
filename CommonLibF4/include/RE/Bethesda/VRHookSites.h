@@ -97,6 +97,12 @@ namespace RE::VRHookSites
 	// The player-space pass draw: the Pip-Boy, then PlayerWorldNode (hands, wands).
 	inline constexpr CallSite PlayerPassDraw{ 0x284E68C, 0x27FF820 };
 
+	// The console.
+
+	// ConsoleLog::Print (at 0x12E3E80) handing the line it formatted to ConsoleLog::AddString: a hook here sees every
+	// line the console prints, also before the console menu first opens. RPS UI Framework hooks it.  // VR: checked
+	inline constexpr CallSite ConsolePrintAddString{ 0x12E3EDF, 0x12E3F10 };
+
 	// Patch sites.
 
 	// The body of a PlayerCharacter virtual (at 0xF2F0A0) that, after the animation graph update, resets the body
