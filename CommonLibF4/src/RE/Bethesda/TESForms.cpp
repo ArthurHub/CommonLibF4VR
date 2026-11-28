@@ -36,7 +36,7 @@ namespace RE
 		if (!water) {
 			water = IsExterior() && worldSpace ? worldSpace->GetWaterType() : nullptr;
 			if (!water) {
-				REL::Relocation<TESWaterForm**> defaultWater{ REL::ID(289864) };
+				REL::Relocation<TESWaterForm**> defaultWater{ REL::RelocationID(289864, 2691845) };
 				water = *defaultWater;
 			}
 		}
