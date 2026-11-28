@@ -61,7 +61,7 @@ namespace RE
 		static void SetAllowDegrade(bool a_allow)
 		{
 			using func_t = decltype(&NiTexture::SetAllowDegrade);
-			static REL::Relocation<func_t> func{ REL::ID(948181) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(948181, 2270148) };
 			return func(a_allow);
 		}
 

@@ -15,21 +15,21 @@ namespace RE
 	public:
 		[[nodiscard]] static BGSDynamicPersistenceManager* GetSingleton()
 		{
-			static REL::Relocation<BGSDynamicPersistenceManager**> singleton{ REL::ID(109630) };
+			static REL::Relocation<BGSDynamicPersistenceManager**> singleton{ REL::RelocationID(109630, 2689026) };
 			return *singleton;
 		}
 
 		bool PromoteReference(TESObjectREFR* a_refr, TESForm* a_owner)
 		{
 			using func_t = decltype(&BGSDynamicPersistenceManager::PromoteReference);
-			static REL::Relocation<func_t> func{ REL::ID(1300345) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1300345, 2193819) };
 			return func(this, a_refr, a_owner);
 		}
 
 		bool DemoteReference(TESObjectREFR* a_refr, TESForm* a_owner, bool a_allowActors = false)
 		{
 			using func_t = decltype(&BGSDynamicPersistenceManager::DemoteReference);
-			static REL::Relocation<func_t> func{ REL::ID(222813) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(222813, 2193820) };
 			return func(this, a_refr, a_owner, a_allowActors);
 		}
 

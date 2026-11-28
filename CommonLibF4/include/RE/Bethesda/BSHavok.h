@@ -146,7 +146,7 @@ namespace RE
 		static bool SetMotion(NiAVObject* a_object, hknpMotionPropertiesId::Preset a_type, bool a_param3, bool a_param4, bool a_param5)
 		{
 			using func_t = decltype(&bhkWorld::SetMotion);
-			static REL::Relocation<func_t> func{ REL::ID(357289) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(357289, 2277723) };  // VR: checked
 			return func(a_object, a_type, a_param3, a_param4, a_param5);
 		}
 
@@ -159,7 +159,7 @@ namespace RE
 		void EnableCollision(NiAVObject* a_object, bool a_enable, bool a_param3, bool a_param4)
 		{
 			using func_t = decltype(&bhkWorld::EnableCollision);
-			static REL::Relocation<func_t> func{ REL::ID(50037) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(50037, 2277730) };
 			return func(this, a_object, a_enable, a_param3, a_param4);
 		}
 

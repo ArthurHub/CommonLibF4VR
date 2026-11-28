@@ -71,7 +71,7 @@ namespace RE
 		static hknpCapsuleShape* CreateCapsuleShape(hkVector4f& a_start, hkVector4f& a_end, float a_radius)
 		{
 			using func_t = decltype(&hknpCapsuleShape::CreateCapsuleShape);
-			static REL::Relocation<func_t> func{ REL::ID(1316723) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1316723, 2257207) };
 			return func(a_start, a_end, a_radius);
 		}
 
@@ -80,7 +80,7 @@ namespace RE
 		void Init(hkVector4f& a_start, hkVector4f& a_end)
 		{
 			using func_t = decltype(&hknpCapsuleShape::Init);
-			static REL::Relocation<func_t> func{ REL::ID(647475) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(647475, 2257217) };
 			return func(this, a_start, a_end);
 		}
 

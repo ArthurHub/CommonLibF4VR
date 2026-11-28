@@ -29,7 +29,7 @@ namespace RE
 		[[nodiscard]] float GetYaw()
 		{
 			using func_t = bool (*)(const NiMatrix3*, float*, float*, float*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(606387, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(606387, 2269824) };  // VR: tested
 			float                          yaw = 0.0f;
 			float                          b = 0.0f;
 			float                          c = 0.0f;

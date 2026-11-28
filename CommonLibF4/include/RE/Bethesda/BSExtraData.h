@@ -535,7 +535,7 @@ namespace RE
 		BGSObjectInstanceExtra* ctor(const BGSMod::Template::Item* a_item, TESForm* a_parentForm, const INSTANCE_FILTER* a_filter)
 		{
 			using func_t = decltype(&BGSObjectInstanceExtra::ctor);
-			static REL::Relocation<func_t> func{ REL::ID(1222521) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1222521, 2189015) };
 			return func(this, a_item, a_parentForm, a_filter);
 		}
 	};
@@ -711,7 +711,7 @@ namespace RE
 		[[nodiscard]] const BSFixedStringCS& GetDisplayName(TESBoundObject* a_baseObject)
 		{
 			using func_t = decltype(&ExtraTextDisplayData::GetDisplayName);
-			static REL::Relocation<func_t> func{ REL::ID(1523343) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1523343, 2191318) };
 			return func(this, a_baseObject);
 		}
 
@@ -1030,7 +1030,7 @@ namespace RE
 		void SetCount(std::int16_t a_count)
 		{
 			using func_t = decltype(&ExtraDataList::SetCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1460465, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1460465, 2190125) };  // VR: checked
 			return func(this, a_count);
 		}
 
@@ -1098,7 +1098,7 @@ namespace RE
 		ExtraDataList* ctor()
 		{
 			using func_t = decltype(&ExtraDataList::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1329859, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1329859, 2190088) };  // VR: checked
 			return func(this);
 		}
 	};

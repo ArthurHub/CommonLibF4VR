@@ -6,7 +6,7 @@ namespace RE::RadioManager
 	[[nodiscard]] inline float QCurrentPlayerFreq()
 	{
 		using func_t = decltype(&QCurrentPlayerFreq);
-		static REL::Relocation<func_t> func{ REL::RelocationID(227903, 0) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(227903, 2227670) };  // VR: tested
 		return func();
 	}
 
@@ -14,7 +14,7 @@ namespace RE::RadioManager
 	[[nodiscard]] inline bool QPlayerRadioEnabled()
 	{
 		using func_t = decltype(&QPlayerRadioEnabled);
-		static REL::Relocation<func_t> func{ REL::RelocationID(811921, 0) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(811921, 2227674) };  // VR: tested
 		return func();
 	}
 }

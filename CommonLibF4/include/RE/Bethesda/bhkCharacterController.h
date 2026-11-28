@@ -203,42 +203,42 @@ namespace RE
 		void CopyMembers(bhkNPCollisionObject* from, NiCloningProcess& cp)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::ID(1558409) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1558409, 2277907) };
 			func(this, from, cp);
 		}
 
 		static bhkNPCollisionObject* Getbhk(bhkWorld* world, hknpBodyId& bodyId)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::Getbhk);
-			static REL::Relocation<func_t> func{ REL::ID(730034) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(730034, 2277919) };
 			return func(world, bodyId);
 		}
 
 		hknpShape* GetShape()
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetShape);
-			static REL::Relocation<func_t> func{ REL::ID(315427) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(315427, 2277929) };
 			return func(this);
 		}
 
 		bool GetTransform(hkTransformf& transform)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetTransform);
-			static REL::Relocation<func_t> func{ REL::ID(1508189) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1508189, 2277944) };
 			return func(this, transform);
 		}
 
 		void SetMotionType(hknpMotionPropertiesId::Preset type)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetMotionType);
-			static REL::Relocation<func_t> func{ REL::ID(200912) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(200912, 2277913) };
 			return func(this, type);
 		}
 
 		bool SetTransform(hkTransformf& transform)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetTransform);
-			static REL::Relocation<func_t> func{ REL::ID(178085) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(178085, 2277945) };
 			return func(this, transform);
 		}
 

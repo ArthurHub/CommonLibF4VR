@@ -227,7 +227,7 @@ namespace RE
 		bool AddToWorld()
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*);
-			static REL::Relocation<func_t> func{ REL::ID(512878) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(512878, 2278019) };
 			return func(this);
 		}
 

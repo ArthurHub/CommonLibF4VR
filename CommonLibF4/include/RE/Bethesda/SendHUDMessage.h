@@ -21,7 +21,7 @@ namespace RE
 		inline void SetPowerArmorMode(bool a_inPowerArmor)
 		{
 			using func_t = decltype(&SendHUDMessage::SetPowerArmorMode);
-			static REL::Relocation<func_t> func{ REL::ID(361745) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(361745, 2222459) };
 			return func(a_inPowerArmor);
 		}
 

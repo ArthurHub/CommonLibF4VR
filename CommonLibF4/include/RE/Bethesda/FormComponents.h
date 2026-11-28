@@ -646,7 +646,7 @@ namespace RE
 		void SetParentGroupNumber(BGSKeyword* a_parent, std::uint32_t a_groupID)
 		{
 			using func_t = decltype(&BGSAttachParentArray::SetParentGroupNumber);
-			static REL::Relocation<func_t> func{ REL::ID(1412266) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1412266, 2189125) };
 			return func(this, a_parent, a_groupID);
 		}
 	};
@@ -985,7 +985,7 @@ namespace RE
 		void RemoveKeyword(BGSKeyword* a_keyword)
 		{
 			using func_t = decltype(&BGSKeywordForm::RemoveKeyword);
-			static REL::Relocation<func_t> func{ REL::ID(921694) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(921694, 2192767) };
 			return func(this, a_keyword);
 		}
 
@@ -1094,14 +1094,14 @@ namespace RE
 		void AllocatePerkRankArray(std::uint32_t a_count)
 		{
 			using func_t = decltype(&BGSPerkRankArray::AllocatePerkRankArray);
-			static REL::Relocation<func_t> func{ REL::ID(888419) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(888419, 2192837) };
 			return func(this, a_count);
 		}
 
 		void ClearPerks(bool a_removeFormUser)
 		{
 			using func_t = decltype(&BGSPerkRankArray::ClearPerks);
-			static REL::Relocation<func_t> func{ REL::ID(1247917) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1247917, 2192836) };
 			return func(this, a_removeFormUser);
 		}
 
@@ -1345,14 +1345,14 @@ namespace RE
 		void GetDescription(BSStringT<char>& a_out, const TESForm* a_form) const
 		{
 			using func_t = decltype(&BGSLocalizedStringDL::GetDescription);
-			static REL::Relocation<func_t> func{ REL::ID(523613) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(523613, 2193019) };
 			return func(this, a_out, a_form);
 		}
 
 		[[nodiscard]] BGSLocalizedStrings::ScrapStringBuffer GetText(TESFile& a_file) const
 		{
 			using func_t = decltype(&BGSLocalizedStringDL::GetText);
-			static REL::Relocation<func_t> func{ REL::ID(472297) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(472297, 2194238) };
 			return func(this, a_file);
 		}
 
@@ -1381,7 +1381,7 @@ namespace RE
 		void GetDescription(BSStringT<char>& a_outString, const TESForm* a_form = nullptr)
 		{
 			using func_t = decltype(&TESDescription::GetDescription);
-			static REL::Relocation<func_t> func{ REL::ID(523613) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(523613, 2193019) };
 			return func(this, a_outString, a_form);
 		}
 
@@ -1455,7 +1455,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetFormHealth(const TESForm* a_form, const TBO_InstanceData* a_data)
 		{
 			using func_t = decltype(&TESHealthForm::GetFormHealth);
-			static REL::Relocation<func_t> func{ REL::ID(1515099) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1515099, 2193227) };
 			return func(a_form, a_data);
 		}
 
@@ -1775,7 +1775,7 @@ namespace RE
 		LEVELED_OBJECT* AddLeveledObject(std::uint16_t a_level, uint16_t a_count, int8_t a_chanceNone, TESForm* a_item, ContainerItemExtra* a_itemExtra)
 		{
 			using func_t = decltype(&TESLeveledList::AddLeveledObject);
-			static REL::Relocation<func_t> func{ REL::ID(1163308) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1163308, 2193258) };
 			return func(this, a_level, a_count, a_chanceNone, a_item, a_itemExtra);
 		}
 
@@ -1803,7 +1803,7 @@ namespace RE
 		bool GetUseAll()
 		{
 			using func_t = decltype(&TESLeveledList::GetUseAll);
-			static REL::Relocation<func_t> func{ REL::ID(233875) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(233875, 2193253) };
 			return func(this);
 		}
 
@@ -2047,7 +2047,7 @@ namespace RE
 		bool AddSpell(TESForm* a_spell)
 		{
 			using func_t = decltype(&TESSpellList::AddSpell);
-			static REL::Relocation<func_t> func{ REL::ID(1312083) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1312083, 2193395) };
 			return func(this, a_spell);
 		}
 
@@ -2078,7 +2078,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetFormValue(const TESForm* a_form, const TBO_InstanceData* a_data)
 		{
 			using func_t = std::int32_t (*)(const TESForm*, const TBO_InstanceData*);
-			static REL::Relocation<func_t> func{ REL::ID(885783) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(885783, 2193435) };
 			return func(a_form, a_data);
 		}
 
@@ -2100,7 +2100,7 @@ namespace RE
 		[[nodiscard]] static float GetFormWeight(const TESForm* a_form, const TBO_InstanceData* a_data)
 		{
 			using func_t = float (*)(const TESForm*, const TBO_InstanceData*);
-			static REL::Relocation<func_t> func{ REL::ID(1321341) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1321341, 2193446) };
 			return func(a_form, a_data);
 		}
 

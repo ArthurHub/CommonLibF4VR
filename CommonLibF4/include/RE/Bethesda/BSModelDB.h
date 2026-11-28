@@ -58,7 +58,7 @@ namespace RE
 			const DBTraits::ArgsType&                                                                                                                                                                                 a_args)
 		{
 			using func_t = BSResource::ErrorCode (*)(const char*, BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>&, const DBTraits::ArgsType&);
-			static REL::Relocation<func_t> func{ REL::ID(1066398) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1066398, 2275153) };
 			return func(a_name, a_result, a_args);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 			const DBTraits::ArgsType& a_args)
 		{
 			using func_t = BSResource::ErrorCode (*)(const char*, NiPointer<NiNode>*, const DBTraits::ArgsType&);
-			static REL::Relocation<func_t> func{ REL::ID(1225688) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225688, 2275154) };  // VR: tested
 			return func(a_name, a_result, a_args);
 		}
 	};

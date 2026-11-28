@@ -22,14 +22,14 @@ namespace RE
 			float*          a_distanceFraction)
 		{
 			using func_t = bool (*)(Actor*, BGSProjectile*, float, const NiPoint3&, const NiPoint3&, NiPoint3*, TESObjectREFR**, float*);
-			static REL::Relocation<func_t> func{ REL::ID(798616) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(798616, 2240617) };
 			return func(a_actor, a_projectile, a_projectileSpeed, a_launchPos, a_targetPos, a_hitPos, a_collidee, a_distanceFraction);
 		}
 
 		inline bool CalculateProjectileLOS(Actor* a_actor, BGSProjectile* a_projectile, bhkPickData& a_pickData)
 		{
 			using func_t = bool (*)(Actor*, BGSProjectile*, bhkPickData&);
-			static REL::Relocation<func_t> func{ REL::ID(55339) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(55339, 2240616) };
 			return func(a_actor, a_projectile, a_pickData);
 		}
 
@@ -43,7 +43,7 @@ namespace RE
 		[[nodiscard]] inline bool IsActorUsingMelee(Actor* a_actor)
 		{
 			using func_t = decltype(&IsActorUsingMelee);
-			static REL::Relocation<func_t> func{ REL::RelocationID(858050, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(858050, 2240626) };  // VR: checked
 			return func(a_actor);
 		}
 
@@ -56,7 +56,7 @@ namespace RE
 			NiPoint3&       a_trajectoryPos)
 		{
 			using func_t = decltype(&CalculateProjectileTrajectory);
-			static REL::Relocation<func_t> func{ REL::ID(1575156) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1575156, 2240611) };
 			return func(a_projectilePos, a_projectileVelocity, a_projectileGravity, a_targetPos, a_heading, a_trajectoryPos);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 		inline bool WillEventChangeState(const TESObjectREFR& a_ref, const BSFixedString& a_evn)
 		{
 			using func_t = decltype(&WillEventChangeState);
-			static REL::Relocation<func_t> func{ REL::ID(35074) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(35074, 2214271) };
 			return func(a_ref, a_evn);
 		}
 	}
@@ -89,21 +89,21 @@ namespace RE
 		inline bool GetActiveSyncInfo(const IAnimationGraphManagerHolder* a_graphHolder, ActiveSyncInfo& a_infoOut)
 		{
 			using func_t = decltype(&GetActiveSyncInfo);
-			static REL::Relocation<func_t> func{ REL::ID(1349978) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1349978, 2214289) };
 			return func(a_graphHolder, a_infoOut);
 		}
 
 		inline bool InitializeActorInstant(Actor& a_actor, bool a_update3D)
 		{
 			using func_t = decltype(&InitializeActorInstant);
-			static REL::Relocation<func_t> func{ REL::ID(672857) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(672857, 2236393) };
 			return func(a_actor, a_update3D);
 		}
 
 		inline bool IsActiveGraphInTransition(const TESObjectREFR* a_refr)
 		{
 			using func_t = decltype(&IsActiveGraphInTransition);
-			static REL::Relocation<func_t> func{ REL::ID(839650) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(839650, 2214305) };
 			return func(a_refr);
 		}
 	};
@@ -113,7 +113,7 @@ namespace RE
 		inline void RemoveGrenadeTrajectory()
 		{
 			using func_t = decltype(&RemoveGrenadeTrajectory);
-			static REL::Relocation<func_t> func{ REL::ID(672186) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(672186, 2233303) };
 			return func();
 		}
 	}

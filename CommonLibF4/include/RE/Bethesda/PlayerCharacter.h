@@ -431,14 +431,14 @@ namespace RE
 			void ctor(bool a_suppressMessages, bool a_suppressAudio)
 			{
 				using func_t = decltype(&ScopedInventoryChangeMessageContext::ctor);
-				static REL::Relocation<func_t> func{ REL::ID(1512872) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(1512872, 2233292) };
 				return func(this, a_suppressMessages, a_suppressAudio);
 			}
 
 			void dtor()
 			{
 				using func_t = decltype(&ScopedInventoryChangeMessageContext::dtor);
-				static REL::Relocation<func_t> func{ REL::ID(542100) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(542100, 2233293) };
 				return func(this);
 			}
 		};
@@ -502,7 +502,7 @@ namespace RE
 		bool IsPipboyLightOn()
 		{
 			using func_t = decltype(&PlayerCharacter::IsPipboyLightOn);
-			static REL::Relocation<func_t> func{ REL::ID(426550) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(426550, 2233202) };  // VR: tested
 			return func(this);
 		}
 
@@ -525,28 +525,28 @@ namespace RE
 		void QueueFastTravel(ObjectRefHandle a_marker, bool a_allowAutoSave)
 		{
 			using func_t = decltype(&PlayerCharacter::QueueFastTravel);
-			static REL::Relocation<func_t> func{ REL::ID(556824) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(556824, 2232918) };
 			return func(this, a_marker, a_allowAutoSave);
 		}
 
 		void RemoveLastUsedPowerArmor()
 		{
 			using func_t = decltype(&PlayerCharacter::RemoveLastUsedPowerArmor);
-			static REL::Relocation<func_t> func{ REL::ID(1488486) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1488486, 2233024) };
 			return func(this);
 		}
 
 		void SelectPerk(TESFormID a_formID, std::int8_t a_rank = 0)
 		{
 			using func_t = decltype(&PlayerCharacter::SelectPerk);
-			static REL::Relocation<func_t> func{ REL::ID(1397326) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1397326, 2232926) };
 			return func(this, a_formID, a_rank);
 		}
 
 		void SetEscaping(bool a_flag, bool a_escaped)
 		{
 			using func_t = decltype(&PlayerCharacter::SetEscaping);
-			static REL::Relocation<func_t> func{ REL::ID(25528) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(25528, 2233142) };
 			return func(this, a_flag, a_escaped);
 		}
 
@@ -560,14 +560,14 @@ namespace RE
 		void SetVATSCriticalCount(uint32_t a_critCount)
 		{
 			using func_t = decltype(&PlayerCharacter::SetVATSCriticalCount);
-			static REL::Relocation<func_t> func{ REL::ID(327338) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(327338, 2233219) };
 			return func(this, a_critCount);
 		}
 
 		void ShowPipboyLight(bool a_show, bool a_skipEffects)
 		{
 			using func_t = decltype(&PlayerCharacter::ShowPipboyLight);
-			static REL::Relocation<func_t> func{ REL::ID(1304102) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1304102, 2233203) };
 			return func(this, a_show, a_skipEffects);
 		}
 

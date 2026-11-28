@@ -70,28 +70,28 @@ namespace RE
 		static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* a_mod, float a_strength, NiAVObject* a_target)
 		{
 			using func_t = ImageSpaceModifierInstanceForm* (*)(TESImageSpaceModifier*, float, NiAVObject*);
-			static REL::Relocation<func_t> func{ REL::ID(179769) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(179769, 2199906) };
 			return func(a_mod, a_strength, a_target);
 		}
 
 		static ImageSpaceModifierInstanceForm* Trigger(const BSFixedString& a_name)
 		{
 			using func_t = ImageSpaceModifierInstanceForm* (*)(const BSFixedString&);
-			static REL::Relocation<func_t> func{ REL::ID(1216312) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1216312, 2199907) };
 			return func(a_name);
 		}
 
 		static void Stop(TESImageSpaceModifier* a_mod)
 		{
 			using func_t = void (*)(TESImageSpaceModifier*);
-			static REL::Relocation<func_t> func{ REL::ID(217873) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(217873, 2199909) };
 			return func(a_mod);
 		}
 
 		static void Stop(const BSFixedString& a_name)
 		{
 			using func_t = void (*)(const BSFixedString&);
-			static REL::Relocation<func_t> func{ REL::ID(549773) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(549773, 2199910) };
 			return func(a_name);
 		}
 

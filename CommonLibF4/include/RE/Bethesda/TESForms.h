@@ -879,7 +879,7 @@ namespace RE
 		void SetTemporary()
 		{
 			using func_t = decltype(&TESForm::SetTemporary);
-			static REL::Relocation<func_t> func{ REL::ID(482454) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(482454, 2193125) };
 			return func(this);
 		}
 
@@ -964,7 +964,7 @@ namespace RE
 		[[nodiscard]] static auto GetTypedKeywords()
 			-> std::optional<std::span<BSTArray<BGSKeyword*>, std::to_underlying(KeywordType::kTotal)>>
 		{
-			static REL::Relocation<BSTArray<BGSKeyword*>(*)[std::to_underlying(KeywordType::kTotal)]> keywords{ REL::ID(1095775) };
+			static REL::Relocation<BSTArray<BGSKeyword*>(*)[std::to_underlying(KeywordType::kTotal)]> keywords{ REL::RelocationID(1095775, 2692038) };
 			if (*keywords) {
 				return { *keywords };
 			} else {
@@ -1504,14 +1504,14 @@ namespace RE
 		void AttachReference3D(TESObjectREFR* a_ref, bool a_unk1, bool a_unk2)
 		{
 			using func_t = decltype(&TESObjectCELL::AttachReference3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(125567, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(125567, 2200620) };  // VR: checked
 			return func(this, a_ref, a_unk1, a_unk2);
 		}
 
 		[[nodiscard]] bhkWorld* GetbhkWorld() const
 		{
 			using func_t = decltype(&TESObjectCELL::GetbhkWorld);
-			static REL::Relocation<func_t> func{ REL::ID(1326073) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1326073, 2200260) };  // VR: checked
 			return func(this);
 		}
 
@@ -1561,7 +1561,7 @@ namespace RE
 		[[nodiscard]] TESForm* GetOwner()
 		{
 			using func_t = decltype(&TESObjectCELL::GetOwner);
-			static REL::Relocation<func_t> func{ REL::ID(910422) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(910422, 2200236) };
 			return func(this);
 		}
 
@@ -1575,7 +1575,7 @@ namespace RE
 		[[nodiscard]] NiAVObject* Pick(bhkPickData& pd)
 		{
 			using func_t = decltype(&TESObjectCELL::Pick);
-			static REL::Relocation<func_t> func{ REL::ID(434717) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(434717, 2200263) };
 			return func(this, pd);
 		}
 
@@ -2059,7 +2059,7 @@ namespace RE
 		void AddScriptAddedForm(TESForm* a_form)
 		{
 			using func_t = decltype(&BGSListForm::AddScriptAddedForm);
-			static REL::Relocation<func_t> func{ REL::ID(1064874) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1064874, 2203262) };
 			return func(this, a_form);
 		}
 
@@ -2604,7 +2604,7 @@ namespace RE
 		std::uint32_t GetConvertedDescription(BSFixedString& a_result)
 		{
 			using func_t = decltype(&BGSMessage::GetConvertedDescription);
-			static REL::Relocation<func_t> func{ REL::ID(8331) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(8331, 2203353) };
 			return func(this, a_result);
 		}
 
