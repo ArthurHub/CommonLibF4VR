@@ -276,7 +276,7 @@ namespace RE
 		public:
 			[[nodiscard]] static RendererData* GetSingleton()
 			{
-				static REL::Relocation<RendererData**> singleton{ REL::ID(1235449) };  // VR: tested
+				static REL::Relocation<RendererData**> singleton{ REL::RelocationID(1235449, 2704429) };  // VR: tested
 				return *singleton;
 			}
 
@@ -332,13 +332,13 @@ namespace RE
 			void IncRef(Buffer* a_vertexBuffer)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::IncRef);
-				static REL::Relocation<func_t> func{ REL::ID(1337764) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(1337764, 2276869) };
 				return func(this, a_vertexBuffer);
 			}
 			void DecRef(Buffer* a_vertexBuffer)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::DecRef);
-				static REL::Relocation<func_t> func{ REL::ID(194808) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(194808, 2276870) };
 				return func(this, a_vertexBuffer);
 			}
 
@@ -559,7 +559,7 @@ namespace RE
 		public:
 			[[nodiscard]] static State GetSingleton()
 			{
-				static REL::Relocation<State*> singleton{ REL::ID(600795) };
+				static REL::Relocation<State*> singleton{ REL::RelocationID(600795, 2704621) };
 				return *singleton;
 			}
 
@@ -668,14 +668,14 @@ namespace RE
 
 			[[nodiscard]] static RenderTargetManager GetSingleton()
 			{
-				static REL::Relocation<RenderTargetManager*> singleton{ REL::ID(1508457) };
+				static REL::Relocation<RenderTargetManager*> singleton{ REL::RelocationID(1508457, 2666735) };
 				return *singleton;
 			}
 
 			void SetEnableDynamicResolution(bool a_enableDynamicResolution)
 			{
 				using func_t = decltype(&RenderTargetManager::SetEnableDynamicResolution);
-				static REL::Relocation<func_t> func{ REL::VariantID(116947, 0, 0x1DBA2D0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(116947, 2277197, 0x1DBA2D0) };  // VR: checked
 				return func(this, a_enableDynamicResolution);
 			}
 

@@ -22,14 +22,14 @@ namespace RE
 	public:
 		[[nodiscard]] static MenuControls* GetSingleton()
 		{
-			static REL::Relocation<MenuControls**> singleton{ REL::ID(520890) };  // VR: checked
+			static REL::Relocation<MenuControls**> singleton{ REL::RelocationID(520890, 2689089) };  // VR: checked
 			return *singleton;
 		}
 
 		void ForcePauseGame()
 		{
 			using func_t = decltype(&MenuControls::ForcePauseGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: checked
 			return func(this);
 		}
 
