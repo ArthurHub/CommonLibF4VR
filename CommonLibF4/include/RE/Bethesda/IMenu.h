@@ -327,7 +327,7 @@ namespace RE
 
 		virtual bool CanAdvanceMovie(bool a_pauseMenuShowing)  // 0D
 		{
-			return !a_pauseMenuShowing || depthPriority > UI_DEPTH_PRIORITY::kGameMessage || AdvancesUnderPauseMenu();
+			return !a_pauseMenuShowing || depthPriority.get() > UI_DEPTH_PRIORITY::kGameMessage || AdvancesUnderPauseMenu();
 		}
 
 		virtual bool CanHandleWhenDisabled([[maybe_unused]] const ButtonEvent* a_event) { return false; }                      // 0E
@@ -400,7 +400,7 @@ namespace RE
 		bool                                                     menuCanBeVisible{ true };                             // 61
 		bool                                                     hasQuadsForCumstomRenderer{ false };                  // 62
 		bool                                                     hasDoneFirstAdvanceMovie{ false };                    // 63
-		UI_DEPTH_PRIORITY                                        depthPriority{ UI_DEPTH_PRIORITY::kStandard };        // 64
+		REX::EnumSet<UI_DEPTH_PRIORITY, std::uint8_t>            depthPriority{ UI_DEPTH_PRIORITY::kStandard };        // 64
 		REX::EnumSet<UserEvents::INPUT_CONTEXT_ID, std::int32_t> inputContext{ UserEvents::INPUT_CONTEXT_ID::kNone };  // 68
 	};
 	static_assert(sizeof(IMenu) == 0x70);
