@@ -15,7 +15,7 @@ namespace RE
 		static void GetTexture(const char* a_path, bool a_demand, NiPointer<NiTexture>& a_texture, bool a_unk1, bool a_unk2, bool a_unk3)
 		{
 			using func_t = decltype(&BSShaderManager::GetTexture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1375091, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1375091, 2316549) };  // VR: tested
 			return func(a_path, a_demand, a_texture, a_unk1, a_unk2, a_unk3);
 		}
 	};

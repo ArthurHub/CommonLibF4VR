@@ -75,6 +75,10 @@ namespace REL
 		[[nodiscard]] std::size_t offset() const
 		{
 			auto thisID = id();
+			if (!thisID && !NO_GAME && !Module::IsVR()) {
+				// flat: 0 is no ID of this runtime, and its address 0 would be called or read
+				failNoID();
+			}
 			return thisID ? IDDB::get().id2offset(thisID) : 0;
 		}
 
@@ -105,6 +109,21 @@ namespace REL
 
 	private:
 		[[nodiscard]] static std::uintptr_t base() { return Module::get().base(); }
+
+		// Stops the plugin, naming the ID it has on 1.10.163, when the running game has none: called in place of the
+		// address 0, which would crash with no word of why.
+		[[noreturn]] void failNoID() const
+		{
+			std::uint64_t f4ID = 0;
+#ifdef ENABLE_FALLOUT_F4
+			f4ID = _f4ID;
+#endif
+			stl::report_and_fail(std::format(
+				"An address this plugin uses has no address library id for this version of the game (its 1.10.163 id is {}).\n"
+				"This means this script extender plugin does not support this version of the game yet.\n"
+				"Game version: {}"sv,
+				f4ID, Module::get().version().string()));
+		}
 
 #ifdef ENABLE_FALLOUT_F4
 		std::uint64_t _f4ID{ 0 };
