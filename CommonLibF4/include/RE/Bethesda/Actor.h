@@ -942,6 +942,16 @@ namespace RE
 	class ActorValueStorage
 	{
 	public:
+		// Drops a value's stored base. A derived value (CarryWeight) keeps the result of its derivation there, so
+		// it is computed again on its next read once its cached value is dropped too (Actor::ClearCachedActorValues),
+		// as Actor::ResetDerivedActorValues does for every derived value.
+		void RemoveBaseActorValue(const ActorValueInfo& a_info)
+		{
+			using func_t = decltype(&ActorValueStorage::RemoveBaseActorValue);
+			static REL::Relocation<func_t> func{ REL::ID(1401423) };  // VR: tested
+			return func(this, a_info);
+		}
+
 		// members
 		BSTArray<BSTTuple<std::uint32_t, float>>     baseValues;  // 00
 		BSTArray<BSTTuple<std::uint32_t, Modifiers>> modifiers;   // 18
@@ -1158,6 +1168,16 @@ namespace RE
 			return func(this, a_perk, a_rank);
 		}
 
+		// Drops the values the actor's process cached, so each is computed again when next read: a derived value
+		// whose game setting changed (CarryWeight after fAVDCarryWeightBase) keeps its old result until then.
+		// With a_clearBase, the base values are cleared too.
+		void ClearCachedActorValues(bool a_clearBase)
+		{
+			using func_t = decltype(&Actor::ClearCachedActorValues);
+			static REL::Relocation<func_t> func{ REL::ID(1093259) };  // VR: tested
+			return func(this, a_clearBase);
+		}
+
 		bool CanThrow(BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&Actor::CanThrow);
@@ -1322,7 +1342,7 @@ namespace RE
 		[[nodiscard]] std::int16_t GetLevel()
 		{
 			using func_t = decltype(&Actor::GetLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(661617, 2229734) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(661617, 2229734) };  // VR: tested
 			return func(this);
 		}
 
@@ -1513,8 +1533,16 @@ namespace RE
 		void RewardExperience(float a_amount, bool a_direct, TESObjectREFR* a_actionTarget, TESObjectREFR* a_killWeapon)
 		{
 			using func_t = decltype(&Actor::RewardExperience);
-			static REL::Relocation<func_t> func{ REL::RelocationID(262786, 2230428) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(262786, 2230428) };  // VR: tested
 			return func(this, a_amount, a_direct, a_actionTarget, a_killWeapon);
+		}
+
+		// Health back to its maximum and every crippled limb healed, as the console's resethealth does.
+		void RestoreFullHealthAndConditions()
+		{
+			using func_t = decltype(&Actor::RestoreFullHealthAndConditions);
+			static REL::Relocation<func_t> func{ REL::ID(74409) };  // VR: tested
+			return func(this);
 		}
 
 		void SetCurrentAmmo(BGSEquipIndex a_equipIndex, TESAmmo* a_ammo)

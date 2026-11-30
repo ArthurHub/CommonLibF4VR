@@ -476,10 +476,11 @@ namespace RE
 			return func(this);
 		}
 
+		// Whether god mode is in effect: forced by bForceGodMode:VR, or on (SetGodMode) outside Survival, where the engine ignores it.
 		bool IsGodMode()
 		{
 			using func_t = decltype(&PlayerCharacter::IsGodMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1032309, 2232986) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1032309, 2232986) };  // VR: tested
 			return func(this);
 		}
 
@@ -490,10 +491,11 @@ namespace RE
 			return func(this, a_holotape);
 		}
 
+		// Whether immortality is in effect, as IsGodMode with bForceImmortal:VR and SetImmortal.
 		bool IsImmortal()
 		{
 			using func_t = decltype(&PlayerCharacter::IsImmortal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(500346, 2232988) };  // VR: broken (inlined on VR: its test sits inside 0x140F0DBE0, wrapped in more checks)
+			static REL::Relocation<func_t> func{ REL::VariantID(500346, 2232988, 0xF0DB80) };  // VR: tested (the VR address library lacks it; the console's tim calls it)
 			return func(this);
 		}
 
@@ -529,6 +531,14 @@ namespace RE
 			return func(this, a_marker, a_allowAutoSave);
 		}
 
+		// Sets the player's level, as the console's setlevel does for the player.
+		void RaiseLevelTo(std::uint32_t a_level)
+		{
+			using func_t = decltype(&PlayerCharacter::RaiseLevelTo);
+			static REL::Relocation<func_t> func{ REL::ID(699563) };  // VR: tested
+			return func(this, a_level);
+		}
+
 		void RemoveLastUsedPowerArmor()
 		{
 			using func_t = decltype(&PlayerCharacter::RemoveLastUsedPowerArmor);
@@ -548,6 +558,30 @@ namespace RE
 			using func_t = decltype(&PlayerCharacter::SetEscaping);
 			static REL::Relocation<func_t> func{ REL::ID(25528) };
 			return func(this, a_flag, a_escaped);
+		}
+
+		// Turns god mode on or off, as the console's tgm does; the game keeps it across a load until it quits.
+		static void SetGodMode(bool a_on)
+		{
+			using func_t = decltype(&PlayerCharacter::SetGodMode);
+			static REL::Relocation<func_t> func{ REL::ID(593915) };  // VR: tested
+			return func(a_on);
+		}
+
+		// Turns immortality on or off, as the console's tim does; the game keeps it across a load until it quits.
+		static void SetImmortal(bool a_on)
+		{
+			using func_t = decltype(&PlayerCharacter::SetImmortal);
+			static REL::Relocation<func_t> func{ REL::VariantID(61648, 0, 0xF0DB70) };  // VR: tested (the VR address library lacks it; the console's tim calls it)
+			return func(a_on);
+		}
+
+		// Sets the perk points to spend (perkCount) and tells the Pip-Boy, as Game.AddPerkPoints does.
+		void SetPerkCount(std::uint8_t a_count)
+		{
+			using func_t = decltype(&PlayerCharacter::SetPerkCount);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF26F70) };  // VR: tested (Game.AddPerkPoints's native calls it)
+			return func(this, a_count);
 		}
 
 		void SetLastDialogueInput(uint32_t dialogueOption)
