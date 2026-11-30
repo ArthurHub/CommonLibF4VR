@@ -1164,7 +1164,7 @@ namespace RE
 		void AddPerk(BGSPerk* a_perk, std::uint8_t a_rank = 0)
 		{
 			using func_t = decltype(&Actor::AddPerk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(187096, 2230121) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(187096, 2230121) };  // VR: tested
 			return func(this, a_perk, a_rank);
 		}
 
@@ -1358,7 +1358,7 @@ namespace RE
 		[[nodiscard]] std::uint8_t GetPerkRank(BGSPerk* a_perk)
 		{
 			using func_t = decltype(&Actor::GetPerkRank);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1368313, 2230125) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1368313, 2230125) };  // VR: tested
 			return func(this, a_perk);
 		}
 
@@ -1505,7 +1505,7 @@ namespace RE
 		void RemovePerk(BGSPerk* a_perk)
 		{
 			using func_t = decltype(&Actor::RemovePerk);
-			static REL::Relocation<func_t> func{ REL::VariantID(1316475, 0, 0xDF7000) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1316475, 0, 0xDF7000) };  // VR: tested (takes effect on a later frame)
 			return func(this, a_perk);
 		}
 
