@@ -1381,7 +1381,7 @@ namespace RE
 		void GetDescription(BSStringT<char>& a_outString, const TESForm* a_form = nullptr)
 		{
 			using func_t = decltype(&TESDescription::GetDescription);
-			static REL::Relocation<func_t> func{ REL::ID(523613) };
+			static REL::Relocation<func_t> func{ REL::ID(523613) };  // VR: tested
 			return func(this, a_outString, a_form);
 		}
 
