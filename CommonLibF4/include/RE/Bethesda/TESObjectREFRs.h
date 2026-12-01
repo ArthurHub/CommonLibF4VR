@@ -60,6 +60,7 @@ namespace RE
 	struct BSActiveGraphIfInactiveEvent;
 	struct BSAnimationGraphEvent;
 	struct BSAnimationUpdateData;
+	struct MapMarkerData;
 
 	namespace ActorValueEvents
 	{
@@ -863,6 +864,14 @@ namespace RE
 		{
 			using func_t = decltype(&TESObjectREFR::GetLock);
 			static REL::Relocation<func_t> func{ REL::ID(930785) };
+			return func(this);
+		}
+
+		// The map marker data of a map marker reference (its ExtraMapMarker's), null for any other reference.
+		[[nodiscard]] MapMarkerData* GetMapMarkerData()
+		{
+			using func_t = decltype(&TESObjectREFR::GetMapMarkerData);
+			static REL::Relocation<func_t> func{ REL::ID(253640) };  // VR: tested
 			return func(this);
 		}
 

@@ -1579,6 +1579,22 @@ namespace RE
 			return func(this, pd);
 		}
 
+		// Locks the cell's references against changes from other threads while they are walked, as the game does
+		// (TESObjectCELL::AddMapMarkersToList); each call is paired with CellRefLockLeave.
+		void CellRefLockEnter()
+		{
+			using func_t = decltype(&TESObjectCELL::CellRefLockEnter);
+			static REL::Relocation<func_t> func{ REL::ID(863785) };  // VR: tested
+			return func(this);
+		}
+
+		void CellRefLockLeave()
+		{
+			using func_t = decltype(&TESObjectCELL::CellRefLockLeave);
+			static REL::Relocation<func_t> func{ REL::ID(504673) };  // VR: tested
+			return func(this);
+		}
+
 		[[nodiscard]] TESWaterForm* GetWaterType() const noexcept;
 		[[nodiscard]] bool          HasWater() const noexcept { return cellFlags.all(Flag::kHasWater); }
 		[[nodiscard]] bool          IsExterior() const noexcept { return !IsInterior(); }

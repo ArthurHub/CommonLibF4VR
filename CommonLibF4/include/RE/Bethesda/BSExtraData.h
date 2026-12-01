@@ -383,7 +383,20 @@ namespace RE
 	struct __declspec(novtable) MapMarkerData :
 		public TESFullName  // 00
 	{
-		std::uint32_t flags;  // 10
+		// the bits of flags, as MapMarkerData's accessors read them (GetVisible, GetTravelLoc, GetHidden);
+		// VR: tested, each read in game and the first two set
+		enum class Flag : std::uint8_t
+		{
+			kVisible = 1u << 0,      // shown on the map
+			kCanTravelTo = 1u << 1,  // a fast travel target
+			kHidden = 1u << 2,       // never shown on the map
+		};
+
+		// members
+		REX::EnumSet<Flag, std::uint8_t> flags;          // 10 - as the game has them now
+		REX::EnumSet<Flag, std::uint8_t> originalFlags;  // 11 - as the plugin has them (VR: read in game)
+		std::uint16_t                    type;           // 12 - the marker's icon (VR: read in game)
+		std::uint32_t                    pad14;          // 14
 	};
 	static_assert(sizeof(MapMarkerData) == 0x18);
 
@@ -399,6 +412,21 @@ namespace RE
 		MapMarkerData* mapMarkerData;  // 18
 	};
 	static_assert(sizeof(ExtraMapMarker) == 0x20);
+
+	struct TravelMarkerStateChange
+	{
+	public:
+		struct Event;
+
+		// Tells the map that a marker's flags changed, as the console's tmm and AddToMap do after they set them;
+		// a_shown is whether the marker is now shown on the map.
+		static void NotifyOfChange(ObjectRefHandle& a_marker, MapMarkerData* a_data, std::uint32_t a_unknown, bool a_shown)
+		{
+			using func_t = decltype(&TravelMarkerStateChange::NotifyOfChange);
+			static REL::Relocation<func_t> func{ REL::ID(1435139) };  // VR: tested
+			return func(a_marker, a_data, a_unknown, a_shown);
+		}
+	};
 
 	class __declspec(novtable) ExtraLock :
 		public BSExtraData  // 00

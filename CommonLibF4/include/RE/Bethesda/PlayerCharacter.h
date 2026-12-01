@@ -462,6 +462,16 @@ namespace RE
 			return *singleton;
 		}
 
+		// Moves the player into a cell, as the console's coc does: the cell, or the cell of an editor ID where it is
+		// null, at its COC marker or its center. It fills queuedTargetLoc, so the move happens on a later frame.
+		// False where no cell is found.
+		bool CenterOnCell(const char* a_editorID, TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&PlayerCharacter::CenterOnCell);
+			static REL::Relocation<func_t> func{ REL::ID(972168) };  // VR: tested
+			return func(this, a_editorID, a_cell);
+		}
+
 		void ClearPrison()
 		{
 			using func_t = decltype(&PlayerCharacter::ClearPrison);

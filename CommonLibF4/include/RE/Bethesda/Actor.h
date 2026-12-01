@@ -626,7 +626,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetOccupiedFurniture()
 		{
 			using func_t = decltype(&AIProcess::GetOccupiedFurniture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1162965, 2232401) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1162965, 2232401) };  // VR: tested
 			return func(this);
 		}
 
