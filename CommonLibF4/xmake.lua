@@ -18,6 +18,12 @@ option("fallout_f4ng")
     add_defines("ENABLE_FALLOUT_NG=1")
 option_end()
 
+option("fallout_f4ae")
+    set_default(true)
+    set_description("Enable runtime support for Fallout 4 1.11.x (AE), which needs fallout_f4ng")
+    add_defines("ENABLE_FALLOUT_AE=1")
+option_end()
+
 option("fallout_f4vr")
     set_default(true)
     set_description("Enable runtime support for Fallout 4 VR")
@@ -55,7 +61,7 @@ target("commonlibf4-ng", function()
     end
 
     -- add options
-    add_options("f4se_xbyak", "fallout_f4", "fallout_f4ng", "fallout_f4vr", { public = true })
+    add_options("f4se_xbyak", "fallout_f4", "fallout_f4ng", "fallout_f4ae", "fallout_f4vr", { public = true })
 
     -- add system links
     add_syslinks("advapi32", "bcrypt", "d3d11", "d3dcompiler", "dbghelp", "dxgi", "ole32", "shell32", "user32", "version")

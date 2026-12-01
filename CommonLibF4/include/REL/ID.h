@@ -30,6 +30,10 @@ namespace REL
 		std::uint64_t _id{ static_cast<std::uint64_t>(-1) };
 	};
 
+	/**
+	 * An address by its Address Library ID in each runtime. 1.11.x (AE) keeps most of 1.10.980's IDs, so its ID is the
+	 * NG one unless the fourth argument gives the ID 1.11.x moved the address to.
+	 */
 	class RelocationID
 	{
 	public:
@@ -45,21 +49,35 @@ namespace REL
 #ifdef ENABLE_FALLOUT_NG
 			_ngID = a_ngID;
 #endif
+#ifdef ENABLE_FALLOUT_AE
+			_aeID = a_ngID;
+#endif
 #ifdef ENABLE_FALLOUT_VR
 			_vrID = a_f4ID;
 #endif
 		}
 
 		explicit constexpr RelocationID(
+			std::uint64_t a_f4ID,
+			std::uint64_t a_ngID,
+			std::uint64_t a_vrID) noexcept :
+			RelocationID(a_f4ID, a_ngID, a_vrID, a_ngID)
+		{}
+
+		explicit constexpr RelocationID(
 			[[maybe_unused]] std::uint64_t a_f4ID,
 			[[maybe_unused]] std::uint64_t a_ngID,
-			[[maybe_unused]] std::uint64_t a_vrID) noexcept
+			[[maybe_unused]] std::uint64_t a_vrID,
+			[[maybe_unused]] std::uint64_t a_aeID) noexcept
 		{
 #ifdef ENABLE_FALLOUT_F4
 			_f4ID = a_f4ID;
 #endif
 #ifdef ENABLE_FALLOUT_NG
 			_ngID = a_ngID;
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			_aeID = a_aeID;
 #endif
 #ifdef ENABLE_FALLOUT_VR
 			_vrID = a_vrID;
@@ -88,6 +106,10 @@ namespace REL
 #ifdef ENABLE_FALLOUT_NG
 			case Module::Runtime::NG:
 				return _ngID;
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			case Module::Runtime::AE:
+				return _aeID;
 #endif
 #ifdef ENABLE_FALLOUT_F4
 			case Module::Runtime::F4:
@@ -131,26 +153,44 @@ namespace REL
 #ifdef ENABLE_FALLOUT_NG
 		std::uint64_t _ngID{ 0 };
 #endif
+#ifdef ENABLE_FALLOUT_AE
+		std::uint64_t _aeID{ 0 };
+#endif
 #ifdef ENABLE_FALLOUT_VR
 		std::uint64_t _vrID{ 0 };
 #endif
 	};
 
+	/**
+	 * An address by its Address Library ID on flat and its offset in VR. On 1.11.x (AE) it is the NG ID unless the
+	 * fourth argument gives the ID 1.11.x moved the address to.
+	 */
 	class VariantID
 	{
 	public:
 		constexpr VariantID() noexcept = default;
 
 		explicit constexpr VariantID(
+			std::uint64_t a_f4ID,
+			std::uint64_t a_ngID,
+			std::uint64_t a_vrOffset) noexcept :
+			VariantID(a_f4ID, a_ngID, a_vrOffset, a_ngID)
+		{}
+
+		explicit constexpr VariantID(
 			[[maybe_unused]] std::uint64_t a_f4ID,
 			[[maybe_unused]] std::uint64_t a_ngID,
-			[[maybe_unused]] std::uint64_t a_vrOffset) noexcept
+			[[maybe_unused]] std::uint64_t a_vrOffset,
+			[[maybe_unused]] std::uint64_t a_aeID) noexcept
 		{
 #ifdef ENABLE_FALLOUT_F4
 			_f4ID = a_f4ID;
 #endif
 #ifdef ENABLE_FALLOUT_NG
 			_ngID = a_ngID;
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			_aeID = a_aeID;
 #endif
 #ifdef ENABLE_FALLOUT_VR
 			_vrOffset = a_vrOffset;
@@ -169,6 +209,10 @@ namespace REL
 #ifdef ENABLE_FALLOUT_NG
 			case Module::Runtime::NG:
 				return _ngID ? IDDB::get().id2offset(_ngID) : 0;
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			case Module::Runtime::AE:
+				return _aeID ? IDDB::get().id2offset(_aeID) : 0;
 #endif
 #ifdef ENABLE_FALLOUT_F4
 			case Module::Runtime::F4:
@@ -191,6 +235,9 @@ namespace REL
 #endif
 #ifdef ENABLE_FALLOUT_NG
 		std::uint64_t _ngID{ 0 };
+#endif
+#ifdef ENABLE_FALLOUT_AE
+		std::uint64_t _aeID{ 0 };
 #endif
 #ifdef ENABLE_FALLOUT_VR
 		std::uint64_t _vrOffset{ 0 };

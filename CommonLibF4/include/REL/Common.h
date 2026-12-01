@@ -1,5 +1,10 @@
 #pragma once
 
+#if defined(ENABLE_FALLOUT_AE) && !defined(ENABLE_FALLOUT_NG)
+// 1.11.x takes an address's Nextgen ID unless the address gives one of its own
+#	error "ENABLE_FALLOUT_AE needs ENABLE_FALLOUT_NG"
+#endif
+
 #if defined(ENABLE_FALLOUT_VR) && (defined(ENABLE_FALLOUT_NG) || defined(ENABLE_FALLOUT_F4))
 /**
  * Defined to indicate that this build supports both VR and non-VR runtimes.
@@ -7,7 +12,7 @@
 #	define FALLOUT_CROSS_VR
 #endif
 
-#if !defined(ENABLE_FALLOUT_NG) || (!defined(ENABLE_FALLOUT_F4) && !defined(ENABLE_FALLOUT_VR))
+#if !defined(ENABLE_FALLOUT_NG) || (!defined(ENABLE_FALLOUT_F4) && !defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_AE))
 /**
  * A macro which defines a modifier for expressions that vary by FALLOUT Address Library IDs.
  *
@@ -27,7 +32,7 @@
 #	define FALLOUT_ADDR inline
 #endif
 
-#if (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_VR)) || (!defined(ENABLE_FALLOUT_F4) && !defined(ENABLE_FALLOUT_VR)) || (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4))
+#if (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_VR)) || (!defined(ENABLE_FALLOUT_F4) && !defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_AE)) || (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4))
 /**
  * A macro which defines a modifier for expressions that vary by the specific FALLOUT runtime.
  *

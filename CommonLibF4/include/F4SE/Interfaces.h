@@ -456,13 +456,19 @@ namespace F4SE
 
 		constexpr void UsesSigScanning(const bool a_value) noexcept { SetOrClearBit(addressIndependence, 1 << 0, a_value); }
 
-		// 1 << 1 is for address library for 1.10.980 and later
+		// 1 << 1 is for address library for 1.10.980 and later, which F4SE for 1.10.980 to 1.10.984 checks
 		constexpr void UsesAddressLibrary(const bool a_value) noexcept { SetOrClearBit(addressIndependence, 1 << 1, a_value); }
+
+		// 1 << 2 is for address library for 1.11.137 and later, which F4SE for 1.11.x checks in place of 1 << 1
+		constexpr void UsesAddressLibraryAE(const bool a_value) noexcept { SetOrClearBit(addressIndependence, 1 << 2, a_value); }
 
 		constexpr void HasNoStructUse(const bool a_value) noexcept { SetOrClearBit(structureIndependence, 1 << 0, a_value); }
 
 		// 1 << 1 is for runtime 1.10.980 and later
 		constexpr void IsLayoutDependent(const bool a_value) noexcept { SetOrClearBit(structureIndependence, 1 << 1, a_value); }
+
+		// 1 << 2 is for the layout of runtime 1.11.137 and later, which F4SE for 1.11.x checks in place of 1 << 1
+		constexpr void IsLayoutDependentAE(const bool a_value) noexcept { SetOrClearBit(structureIndependence, 1 << 2, a_value); }
 
 		constexpr void CompatibleVersions(std::initializer_list<REL::Version> a_versions) noexcept
 		{

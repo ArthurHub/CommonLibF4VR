@@ -509,6 +509,7 @@ namespace REL
 #else
 		switch (Module::get().GetRuntime()) {
 		case Module::Runtime::NG:
+		case Module::Runtime::AE:
 			return a_ng;
 		case Module::Runtime::VR:
 			return a_vr;
