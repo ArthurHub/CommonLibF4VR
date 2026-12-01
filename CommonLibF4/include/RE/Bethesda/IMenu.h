@@ -179,7 +179,7 @@ namespace RE
 
 		[[nodiscard]] static FlatScreenModel* GetSingleton()
 		{
-			static REL::Relocation<FlatScreenModel**> singleton{ REL::VariantID(847741, 2694427, 0x5AC0EB0) };  // VR: checked
+			static REL::Relocation<FlatScreenModel**> singleton{ REL::VariantID(847741, 2694427, 0x5AC0EB0, 4801718) };  // VR: checked
 			return *singleton;
 		}
 
@@ -203,7 +203,7 @@ namespace RE
 
 		[[nodiscard]] static GameUIModel* GetSingleton()
 		{
-			static REL::Relocation<GameUIModel**> singleton{ REL::RelocationID(17419, 2695523) };
+			static REL::Relocation<GameUIModel**> singleton{ REL::RelocationID(17419, 2695523, 17419, 4802814) };
 			return *singleton;
 		}
 

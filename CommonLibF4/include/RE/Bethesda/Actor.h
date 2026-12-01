@@ -1706,7 +1706,7 @@ namespace RE
 	public:
 		[[nodiscard]] static ActorEquipManager* GetSingleton()
 		{
-			static REL::Relocation<ActorEquipManager**> singleton{ REL::RelocationID(1174340, 2690994) };
+			static REL::Relocation<ActorEquipManager**> singleton{ REL::RelocationID(1174340, 2690994, 1174340, 4798287) };
 			return *singleton;
 		}
 

@@ -14,7 +14,7 @@ namespace RE
 	public:
 		[[nodiscard]] static UIMessageQueue* GetSingleton()
 		{
-			static REL::Relocation<UIMessageQueue**> singleton{ REL::RelocationID(82123, 2689091) };  // VR: tested
+			static REL::Relocation<UIMessageQueue**> singleton{ REL::RelocationID(82123, 2689091, 82123, 4796377) };  // VR: tested
 			return *singleton;
 		}
 

@@ -53,7 +53,7 @@ namespace RE
 
 		[[nodiscard]] static BGSCreatedObjectManager* GetSingleton()
 		{
-			static REL::Relocation<BGSCreatedObjectManager**> singleton{ REL::RelocationID(1000678, 2689006) };
+			static REL::Relocation<BGSCreatedObjectManager**> singleton{ REL::RelocationID(1000678, 2689006, 1000678, 4796296) };
 			return *singleton;
 		}
 

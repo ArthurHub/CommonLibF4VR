@@ -74,7 +74,7 @@ namespace RE
 
 		[[nodiscard]] static UI* GetSingleton()
 		{
-			static REL::Relocation<UI**> singleton{ REL::RelocationID(548587, 2689028) };  // VR: tested
+			static REL::Relocation<UI**> singleton{ REL::RelocationID(548587, 2689028, 548587, 4796314) };  // VR: tested
 			return *singleton;
 		}
 
@@ -165,7 +165,7 @@ namespace RE
 		inline void UpdateGamepadDependentButtonCodes(bool a_usingGamepad)
 		{
 			using func_t = decltype(&UpdateGamepadDependentButtonCodes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(190238, 2249714) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(190238, 2249714, 190238, 4483350) };
 			return func(a_usingGamepad);
 		}
 	}

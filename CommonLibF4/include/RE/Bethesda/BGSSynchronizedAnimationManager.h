@@ -27,7 +27,7 @@ namespace RE
 
 		[[nodiscard]] static BGSSynchronizedAnimationManager* GetSingleton()
 		{
-			static REL::Relocation<BGSSynchronizedAnimationManager**> singleton{ REL::RelocationID(1346879, 2690996) };
+			static REL::Relocation<BGSSynchronizedAnimationManager**> singleton{ REL::RelocationID(1346879, 2690996, 1346879, 4798289) };
 			return *singleton;
 		}
 

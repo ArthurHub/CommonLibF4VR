@@ -24,7 +24,7 @@ namespace RE
 
 		[[nodiscard]] static ProcessLists* GetSingleton()
 		{
-			static REL::Relocation<ProcessLists**> singleton{ REL::RelocationID(1569706, 2688869) };  // VR: tested
+			static REL::Relocation<ProcessLists**> singleton{ REL::RelocationID(1569706, 2688869, 1569706, 4796160) };  // VR: tested
 			return *singleton;
 		}
 

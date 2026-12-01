@@ -491,7 +491,7 @@ namespace RE
 
 		[[nodiscard]] static GameVM* GetSingleton()
 		{
-			static REL::Relocation<GameVM**> singleton{ REL::RelocationID(996227, 2689134) };  // VR: tested
+			static REL::Relocation<GameVM**> singleton{ REL::RelocationID(996227, 2689134, 996227, 4796420) };  // VR: tested
 			return *singleton;
 		}
 

@@ -37,7 +37,7 @@ namespace RE::Scaleform
 		bool InitHeapEngine(const void* a_heapDesc) override  // 01
 		{
 			using func_t = decltype(&SysAlloc::InitHeapEngine);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1047970, 2284532) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047970, 2284532, 1047970, 4493927) };
 			return func(this, a_heapDesc);
 		}
 

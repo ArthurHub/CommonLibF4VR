@@ -546,7 +546,7 @@ namespace RE
 
 		[[nodiscard]] static BSTArray<BGSDefaultObject*>* GetSingleton()
 		{
-			static REL::Relocation<BSTArray<BGSDefaultObject*>**> singleton{ REL::RelocationID(561749, 2690473) };
+			static REL::Relocation<BSTArray<BGSDefaultObject*>**> singleton{ REL::RelocationID(561749, 2690473, 561749, 4797762) };
 			return *singleton;
 		}
 

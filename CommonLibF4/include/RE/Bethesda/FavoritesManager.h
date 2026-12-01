@@ -42,7 +42,7 @@ namespace RE
 
 		[[nodiscard]] static FavoritesManager* GetSingleton()
 		{
-			static REL::Relocation<FavoritesManager**> singleton{ REL::RelocationID(198281, 2694399) };
+			static REL::Relocation<FavoritesManager**> singleton{ REL::RelocationID(198281, 2694399, 198281, 4801690) };
 			return *singleton;
 		}
 

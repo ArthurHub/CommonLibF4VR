@@ -192,7 +192,7 @@ namespace RE
 
 		[[nodiscard]] static PlayerCamera* GetSingleton()
 		{
-			static REL::Relocation<PlayerCamera**> singleton{ REL::RelocationID(1171980, 2688801) };  // VR: tested
+			static REL::Relocation<PlayerCamera**> singleton{ REL::RelocationID(1171980, 2688801, 1171980, 4796065) };  // VR: tested
 			return *singleton;
 		}
 

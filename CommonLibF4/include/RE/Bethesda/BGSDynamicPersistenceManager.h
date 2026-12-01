@@ -15,7 +15,7 @@ namespace RE
 	public:
 		[[nodiscard]] static BGSDynamicPersistenceManager* GetSingleton()
 		{
-			static REL::Relocation<BGSDynamicPersistenceManager**> singleton{ REL::RelocationID(109630, 2689026) };
+			static REL::Relocation<BGSDynamicPersistenceManager**> singleton{ REL::RelocationID(109630, 2689026, 109630, 4796312) };
 			return *singleton;
 		}
 

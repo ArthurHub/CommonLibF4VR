@@ -88,7 +88,7 @@ namespace RE
 	public:
 		[[nodiscard]] static MessageMenuManager* GetSingleton()
 		{
-			static REL::Relocation<MessageMenuManager**> singleton{ REL::RelocationID(959572, 2689087) };
+			static REL::Relocation<MessageMenuManager**> singleton{ REL::RelocationID(959572, 2689087, 959572, 4796373) };
 			return *singleton;
 		}
 

@@ -62,7 +62,7 @@ namespace RE
 
 		[[nodiscard]] static PipboyManager* GetSingleton()
 		{
-			static REL::Relocation<PipboyManager**> singleton{ REL::RelocationID(553234, 2691945) };
+			static REL::Relocation<PipboyManager**> singleton{ REL::RelocationID(553234, 2691945, 553234, 4799238) };
 			return *singleton;
 		}
 

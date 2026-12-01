@@ -94,7 +94,7 @@ namespace RE
 
 		[[nodiscard]] static TESDataHandler* GetSingleton(bool a_VRESL = true)
 		{
-			static REL::Relocation<TESDataHandler**> singleton{ REL::RelocationID(711558, 2688883) };
+			static REL::Relocation<TESDataHandler**> singleton{ REL::RelocationID(711558, 2688883, 711558, 4796135) };
 			if (REL::Module::IsVR() && a_VRESL && !VRcompiledFileCollection) {
 				const auto VRhandle = REX::W32::GetModuleHandleW(L"falloutvresl");
 				if (VRhandle != NULL) {

@@ -13,7 +13,7 @@ namespace RE
 
 		[[nodiscard]] static MenuTopicManager* GetSingleton()
 		{
-			static REL::Relocation<MenuTopicManager**> singleton{ REL::RelocationID(1391114, 2688800) };
+			static REL::Relocation<MenuTopicManager**> singleton{ REL::RelocationID(1391114, 2688800, 1391114, 4796064) };
 			return *singleton;
 		}
 

@@ -117,7 +117,7 @@ namespace RE
 			if (root->worldWater) {
 				return root->worldWater;
 			} else {
-				static REL::Relocation<TESWaterForm**> defaultWater{ REL::RelocationID(289864, 2691845) };
+				static REL::Relocation<TESWaterForm**> defaultWater{ REL::RelocationID(289864, 2691845, 289864, 4799138) };
 				return *defaultWater;
 			}
 		}

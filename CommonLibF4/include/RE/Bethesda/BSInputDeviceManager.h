@@ -55,7 +55,7 @@ namespace RE
 
 		[[nodiscard]] static BSInputDeviceManager* GetSingleton()
 		{
-			static REL::Relocation<BSInputDeviceManager**> singleton{ REL::RelocationID(1284221, 2694300) };
+			static REL::Relocation<BSInputDeviceManager**> singleton{ REL::RelocationID(1284221, 2694300, 1284221, 4807767) };
 			return *singleton;
 		}
 

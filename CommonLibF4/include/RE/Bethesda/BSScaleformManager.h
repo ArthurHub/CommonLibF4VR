@@ -85,7 +85,7 @@ namespace RE
 
 		[[nodiscard]] static BSScaleformManager* GetSingleton()
 		{
-			static REL::Relocation<BSScaleformManager**> singleton{ REL::RelocationID(106578, 2689600) };
+			static REL::Relocation<BSScaleformManager**> singleton{ REL::RelocationID(106578, 2689600, 106578, 4796889) };
 			return *singleton;
 		}
 
@@ -127,7 +127,7 @@ namespace RE
 		void InitMovieViewport(Scaleform::GFx::Movie& a_movie, const float a_dynamicWidthRatio, const float a_dynamicHeightRatio)
 		{
 			using func_t = decltype(&BSScaleformManager::InitMovieViewport);
-			static REL::Relocation<func_t> func{ REL::RelocationID(206895, 2287430) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(206895, 2287430, 206895, 4494254) };
 			return func(this, a_movie, a_dynamicWidthRatio, a_dynamicHeightRatio);
 		}
 	};

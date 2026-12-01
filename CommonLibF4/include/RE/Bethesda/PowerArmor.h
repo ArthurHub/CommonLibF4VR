@@ -105,7 +105,7 @@ namespace RE
 
 		[[nodiscard]] static PowerArmorGeometry* GetSingleton()
 		{
-			static REL::Relocation<PowerArmorGeometry**> singleton{ REL::RelocationID(1365745, 2694441) };
+			static REL::Relocation<PowerArmorGeometry**> singleton{ REL::RelocationID(1365745, 2694441, 1365745, 4801732) };
 			return *singleton;
 		}
 

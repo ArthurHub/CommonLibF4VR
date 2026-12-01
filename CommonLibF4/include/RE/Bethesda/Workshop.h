@@ -351,8 +351,8 @@ namespace RE
 			return func(a_recipe, a_filter);
 		}
 
-		inline REL::Relocation<PlacementItemData*> CurrentPlacementItemData{ REL::RelocationID(1279207, 2689973) };
-		inline REL::Relocation<std::uint16_t*>     CurrentRow{ REL::RelocationID(833923, 2689868) };
-		inline REL::Relocation<ObjectRefHandle*>   PlacementItem{ REL::RelocationID(526727, 2689906) };
+		inline REL::Relocation<PlacementItemData*> CurrentPlacementItemData{ REL::RelocationID(1279207, 2689973, 1279207, 4797261) };
+		inline REL::Relocation<std::uint16_t*>     CurrentRow{ REL::RelocationID(833923, 2689868, 833923, 4797160) };
+		inline REL::Relocation<ObjectRefHandle*>   PlacementItem{ REL::RelocationID(526727, 2689906, 526727, 4797235) };
 	}
 }
