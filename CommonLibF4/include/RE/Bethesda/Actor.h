@@ -1318,6 +1318,15 @@ namespace RE
 			return (delta - pi) * (180.0f / pi);
 		}
 
+		// The actor's rank in a faction, -1 for not a member: its own faction changes (ExtraFactionChanges) where they
+		// name the faction, else its base record's. a_isPlayer is passed on to the base record's read.
+		[[nodiscard]] std::int32_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
+		{
+			using func_t = decltype(&Actor::GetFactionRank);
+			static REL::Relocation<func_t> func{ REL::RelocationID(761698, 0) };  // VR: tested
+			return func(this, a_faction, a_isPlayer);
+		}
+
 		float GetHealthPercent()
 		{
 			using func_t = decltype(&Actor::GetHealthPercent);
@@ -1328,7 +1337,7 @@ namespace RE
 		[[nodiscard]] bool GetHostileToActor(Actor* a_actor)
 		{
 			using func_t = decltype(&Actor::GetHostileToActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1148686, 2229968) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1148686, 2229968) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -1564,6 +1573,16 @@ namespace RE
 			using func_t = decltype(&Actor::SetCurrentAmmoCount);
 			static REL::Relocation<func_t> func{ REL::RelocationID(725546, 0) };  // VR: checked
 			return func(this, a_equipIndex, a_count);
+		}
+
+		// Sets the actor's rank in a faction, -1 for not a member (Papyrus Actor.SetFactionRank, AddToFaction and
+		// RemoveFromFaction). A Unique actor with no leveled template has it set on its base record, which every
+		// reference of it shares; any other actor in its own faction changes (ExtraFactionChanges).
+		void SetFactionRank(TESFaction* a_faction, std::int8_t a_rank)
+		{
+			using func_t = decltype(&Actor::SetFactionRank);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1545897, 0) };  // VR: tested
+			return func(this, a_faction, a_rank);
 		}
 
 		void SetHeading(float a_angle)

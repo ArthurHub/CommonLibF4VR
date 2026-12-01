@@ -991,10 +991,11 @@ namespace RE
 			return func(this, a_data);
 		}
 
+		// Marks the reference for deletion, as the console's markfordelete does; the game deletes it when it can.
 		void SetWantsDelete(bool a_delete)
 		{
 			using func_t = decltype(&TESObjectREFR::SetWantsDelete);
-			static REL::Relocation<func_t> func{ REL::ID(761346) };
+			static REL::Relocation<func_t> func{ REL::ID(761346) };  // VR: tested
 			return func(this, a_delete);
 		}
 
@@ -1106,6 +1107,21 @@ namespace RE
 			return ObjectRefHandle{}.native_handle();
 		}
 		return ObjectRefHandle{ a_refr }.native_handle();
+	}
+
+	namespace ScriptUtil
+	{
+		// Places a_count new references of a_form, as Papyrus PlaceAtMe and the console's placeatme do: the first at
+		// a_position facing a_angle (radians), each next one around it. a_target gives the cell or worldspace;
+		// a_healthPercent is the new references' health (the console passes 1.0); a_snapToTargetZ takes the height
+		// from a_target. Returns the last reference placed, scripts initialized and in the world.
+		[[nodiscard]] inline ObjectRefHandle PlaceAtMeFunctionBase(TESObjectREFR* a_target, TESObject* a_form, std::uint32_t a_count, NiPoint3& a_position,
+			NiPoint3& a_angle, float a_healthPercent, bool a_forcePersist, bool a_snapToTargetZ)
+		{
+			using func_t = decltype(&PlaceAtMeFunctionBase);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492591, 0) };  // VR: tested
+			return func(a_target, a_form, a_count, a_position, a_angle, a_healthPercent, a_forcePersist, a_snapToTargetZ);
+		}
 	}
 
 	class __declspec(novtable) Explosion :
