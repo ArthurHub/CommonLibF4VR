@@ -19,7 +19,7 @@ endif()
 project(
 	CommonLibF4
 	LANGUAGES CXX
-	VERSION 1.0.0
+	VERSION 2.0.0
 )
 
 include(CheckIPOSupported)
@@ -128,6 +128,13 @@ target_include_directories(
 target_compile_definitions(
 	"${PROJECT_NAME}"
 	PUBLIC
+)
+
+# PRIVATE: only the license notice in REL::Module reads it, so it stays out of the consumers' definitions
+target_compile_definitions(
+	"${PROJECT_NAME}"
+	PRIVATE
+	"COMMONLIB_VERSION=\"${PROJECT_VERSION}\""
 )
 
 target_link_libraries(

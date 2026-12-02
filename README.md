@@ -47,3 +47,23 @@ and `VRHookSites` (call and patch sites mods hook, each with what the unpatched 
 - Thanks to maintainers of active forks:
   [po3](https://github.com/powerof3/CommonLibF4)
   [shad0wshayd3](https://github.com/shad0wshayd3/CommonLibF4)
+
+## License
+
+[GPL-3.0-or-later](LICENSE) WITH [Modding Exception AND GPL-3.0 Linking Exception (with Corresponding Source)](EXCEPTIONS.md).
+Specifically, the Modded Code is Fallout 4 (and its variants: Fallout 4 NG and Fallout 4 VR), and the Modding Libraries
+are:
+
+- [F4SE and F4SEVR](https://f4se.silverlock.org/)
+- Windows
+
+> [!IMPORTANT]
+> This is a breaking change from the previous MIT license, starting with version 2.0.0. The Modding Exception only covers
+> interoperation with Fallout 4 itself -- it does **not** cover plugin/mod code. A plugin that statically links
+> CommonLibF4 forms a combined work with it and must itself be licensed under the GPL-3.0-or-later (or a GPL-compatible
+> license), and its source released with its binaries; see [EXCEPTIONS.md](EXCEPTIONS.md) for the exact terms.
+
+Every binary that links CommonLibF4 carries a license notice with the version it was built from, and writes it to the
+debugger output (DebugView) when it first resolves an address.
+
+Originally based on code under [MIT](licenses/LICENSE-MIT); versions before 2.0.0 remain under it.

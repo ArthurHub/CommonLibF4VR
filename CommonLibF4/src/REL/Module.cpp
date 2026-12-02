@@ -2,10 +2,26 @@
 
 #include "REX/W32/KERNEL32.h"
 
+// CMake defines it from the project version; other builds fall back.
+#ifndef COMMONLIB_VERSION
+#	define COMMONLIB_VERSION "unknown"
+#endif
+
 namespace REL
 {
+	namespace
+	{
+		/**
+		 * The license notice carried by every binary that links this library, found with `strings` or a disassembler.
+		 * The constructor passes it to OutputDebugStringA: referenced code keeps it, where /OPT:REF would strip an unused constant.
+		 */
+		constexpr auto LICENSE_NOTICE = "CommonLibF4 " COMMONLIB_VERSION " (statically linked) is licensed under GPL-3.0-or-later with a Modding Exception.";
+	}
+
 	Module::Module()
 	{
+		REX::W32::OutputDebugStringA(LICENSE_NOTICE);
+
 		if (NO_GAME) {
 			// larger than the game's image, and only reserved: every address in it faults when it is used
 			constexpr std::size_t size = 0x10000000;
