@@ -74,19 +74,26 @@ namespace RE
 		[[nodiscard]] static Sky* GetSingleton()
 		{
 			using func_t = decltype(&Sky::GetSingleton);
-			static REL::Relocation<func_t> func{ REL::ID(484694) };
+			static REL::Relocation<func_t> func{ REL::ID(484694) };  // VR: tested
 			return func();
 		}
 
 		void ForceWeather(TESWeather* a_weather, bool a_override)
 		{
 			using func_t = decltype(&Sky::ForceWeather);
-			static REL::Relocation<func_t> func{ REL::ID(698558) };
+			static REL::Relocation<func_t> func{ REL::ID(698558) };  // VR: tested
 			return func(this, a_weather, a_override);
 		}
 
+		// On VR the game's own (Sky::ReleaseWeatherOverride, which sets kReleaseWeatherOverride at VR 0x384), as a
+		// build that includes the flat game lays flags out 0x10 higher.
 		void ReleaseWeatherOverride()
 		{
+			if (REL::Module::IsVR()) {
+				using func_t = decltype(&Sky::ReleaseWeatherOverride);
+				static REL::Relocation<func_t> func{ REL::ID(338757) };  // VR: checked
+				return func(this);
+			}
 			if (overrideWeather) {
 				flags.set(Flags::kReleaseWeatherOverride);
 				overrideWeather = nullptr;
@@ -100,33 +107,48 @@ namespace RE
 			return func(this);
 		}
 
+		// Sky::SetWeatherExternal, as Papyrus Weather.SetActive: the weather blends in from the current one, faster with
+		// a_accelerate; a_override holds it as the override weather. Forces it where no weather is current yet.
+		void SetWeather(TESWeather* a_weather, bool a_override, bool a_accelerate)
+		{
+			using func_t = decltype(&Sky::SetWeather);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1244028, 2208859) };  // VR: tested
+			return func(this, a_weather, a_override, a_accelerate);
+		}
+
 		// members
-		NiPointer<BSMultiBoundNode>        root;                             // 008
-		NiPointer<NiNode>                  moonsRoot;                        // 010
-		NiPointer<NiNode>                  auroraRoot;                       // 018
-		ModelDBHandle                      aurora3d;                         // 020
-		BGSLightingTemplate*               extLightingOverride;              // 028
-		ObjectRefHandle                    currentRoom;                      // 030
-		ObjectRefHandle                    previousRoom;                     // 034
-		float                              lightingTransition;               // 038
-		float                              lightingTransitionTimer;          // 03C
-		TESClimate*                        currentClimate;                   // 040
-		TESWeather*                        currentWeather;                   // 048
-		TESWeather*                        lastWeather;                      // 050
-		TESWeather*                        defaultWeather;                   // 058
-		TESWeather*                        overrideWeather;                  // 060
-		TESRegion*                         currentRegion;                    // 068
-		Atmosphere*                        atmosphere;                       // 070
-		Stars*                             stars;                            // 078
-		Sun*                               sun;                              // 080
-		Clouds*                            clouds;                           // 088
-		Moon*                              masser;                           // 090
-		Moon*                              secunda;                          // 098
-		Precipitation*                     precip;                           // 0A0
-		NiColor                            skyColor[19];                     // 0A8
-		NiColor                            prevSkyColorA[19];                // 18C
-		NiColor                            prevDirAmbColorsA[3][2];          // 270
-		NiColorA                           prevSpecTintFres;                 // 2B8
+		NiPointer<BSMultiBoundNode> root;                     // 008
+		NiPointer<NiNode>           moonsRoot;                // 010
+		NiPointer<NiNode>           auroraRoot;               // 018
+		ModelDBHandle               aurora3d;                 // 020
+		BGSLightingTemplate*        extLightingOverride;      // 028
+		ObjectRefHandle             currentRoom;              // 030
+		ObjectRefHandle             previousRoom;             // 034
+		float                       lightingTransition;       // 038
+		float                       lightingTransitionTimer;  // 03C
+		TESClimate*                 currentClimate;           // 040
+		TESWeather*                 currentWeather;           // 048
+		TESWeather*                 lastWeather;              // 050
+		TESWeather*                 defaultWeather;           // 058
+		TESWeather*                 overrideWeather;          // 060
+		TESRegion*                  currentRegion;            // 068
+		Atmosphere*                 atmosphere;               // 070
+		Stars*                      stars;                    // 078
+		Sun*                        sun;                      // 080
+		Clouds*                     clouds;                   // 088
+		Moon*                       masser;                   // 090
+		Moon*                       secunda;                  // 098
+		Precipitation*              precip;                   // 0A0
+		NiColor                     skyColor[19];             // 0A8
+		NiColor                     prevSkyColorA[19];        // 18C
+		NiColor                     prevDirAmbColorsA[3][2];  // 270
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+		// FO4VR has neither this nor ambientSpecularTint and ambientSpecularFresnel, so every field after it sits 0x10
+		// lower than its comment there, and 0x20 lower past directionalAmbientColorsA: prevImageSpace 2B8, flags 384,
+		// effectController 410. Read from Fallout4VR.exe: Sky::Sky 0x6393A0 (the member writes in order) and
+		// Sky::ReleaseWeatherOverride 0x63E320 (flags); currentGameHour and currentWeatherPct read in game.
+		NiColorA prevSpecTintFres;  // 2B8
+#endif
 		TESImageSpace*                     prevImageSpace;                   // 2C8
 		float                              prevFogDistancesA[8];             // 2D0
 		float                              prevFogHeight;                    // 2F0
@@ -162,18 +184,24 @@ namespace RE
 		ImageSpaceModifierInstanceForm*    lastWeatherImageSpaceMod;         // 3A8
 		ImageSpaceModifierInstanceForm*    lastWeatherImageSpaceMod2;        // 3B0
 		NiColor                            directionalAmbientColorsA[3][2];  // 3B8
-		NiColor                            ambientSpecularTint;              // 400
-		float                              ambientSpecularFresnel;           // 40C
-		float                              auroraInStart;                    // 410
-		float                              auroraIn;                         // 414
-		float                              auroraOutStart;                   // 418
-		float                              auroraOut;                        // 41C
-		NiPointer<ReferenceEffect>         currentReferenceEffect;           // 420
-		NiPointer<ReferenceEffect>         lastReferenceEffect;              // 428
-		SkyEffectController                effectController;                 // 430
-		BSTArray<NiPointer<NiTexture>>     storedCloudTextures;              // 438
-		BSTArray<NiPointer<NiTexture>>     storedWorldMapCloudTextures;      // 450
-		BSTArray<Sky::SkyStaticRefData>    skyStaticRefData;                 // 468
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+		NiColor ambientSpecularTint;     // 400
+		float   ambientSpecularFresnel;  // 40C
+#endif
+		float                           auroraInStart;                // 410
+		float                           auroraIn;                     // 414
+		float                           auroraOutStart;               // 418
+		float                           auroraOut;                    // 41C
+		NiPointer<ReferenceEffect>      currentReferenceEffect;       // 420
+		NiPointer<ReferenceEffect>      lastReferenceEffect;          // 428
+		SkyEffectController             effectController;             // 430
+		BSTArray<NiPointer<NiTexture>>  storedCloudTextures;          // 438
+		BSTArray<NiPointer<NiTexture>>  storedWorldMapCloudTextures;  // 450
+		BSTArray<Sky::SkyStaticRefData> skyStaticRefData;             // 468
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(Sky) == 0x460);
+#else
 	static_assert(sizeof(Sky) == 0x480);
+#endif
 }

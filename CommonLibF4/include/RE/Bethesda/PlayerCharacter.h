@@ -482,7 +482,7 @@ namespace RE
 		DIFFICULTY_LEVEL GetDifficultyLevel()
 		{
 			using func_t = decltype(&PlayerCharacter::GetDifficultyLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(922962, 2233056) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(922962, 2233056) };  // VR: tested
 			return func(this);
 		}
 
@@ -561,6 +561,16 @@ namespace RE
 			using func_t = decltype(&PlayerCharacter::SelectPerk);
 			static REL::Relocation<func_t> func{ REL::ID(1397326) };
 			return func(this, a_formID, a_rank);
+		}
+
+		// Sets the game's difficulty, as the pause menu does when it closes (a_force false, a_updateHardcoreSettings true).
+		// A level of Survival or above is Survival, True Survival while the game's flag is set; an unchanged level does
+		// nothing unless a_force. Sets the Game Difficulty stat and sends PlayerDifficultySettingChanged.
+		void SetDifficultyLevel(DIFFICULTY_LEVEL a_level, bool a_force, bool a_updateHardcoreSettings)
+		{
+			using func_t = decltype(&PlayerCharacter::SetDifficultyLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(657344, 0) };  // VR: tested
+			return func(this, a_level, a_force, a_updateHardcoreSettings);
 		}
 
 		void SetEscaping(bool a_flag, bool a_escaped)
