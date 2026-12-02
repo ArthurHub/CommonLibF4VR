@@ -51,6 +51,14 @@ namespace RE
 			return func(this, a_tlx, a_tly, a_width, a_height);
 		}
 
+		// places the cursor, in the screen's pixels within its constraints, and tells the registered cursors where it is
+		void SetCursorPos(std::int32_t a_x, std::int32_t a_y)
+		{
+			using func_t = decltype(&MenuCursor::SetCursorPos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(865628, 2287488) };  // VR: checked
+			return func(this, a_x, a_y);
+		}
+
 		void UnregisterCursor()
 		{
 			using func_t = decltype(&MenuCursor::UnregisterCursor);
