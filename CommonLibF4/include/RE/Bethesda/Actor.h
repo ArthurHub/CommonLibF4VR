@@ -588,7 +588,7 @@ namespace RE
 		void EnterCombat(Actor* a_actor, Actor* a_target, Actor* a_unk = nullptr)
 		{
 			using func_t = decltype(&AIProcess::EnterCombat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1514649, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1514649, 2231840) };  // VR: tested
 			return func(this, a_actor, a_target, a_unk);
 		}
 
@@ -1264,7 +1264,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetCurrentAmmoCount(BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&Actor::GetCurrentAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(33890, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(33890, 2229950) };  // VR: checked
 			return func(this, a_equipIndex);
 		}
 
@@ -1425,7 +1425,7 @@ namespace RE
 		[[nodiscard]] bool IsInActiveCombat()
 		{
 			using func_t = decltype(&Actor::IsInActiveCombat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(84790, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(84790, 2231080) };  // VR: tested
 			return func(this);
 		}
 
@@ -1571,7 +1571,7 @@ namespace RE
 		void SetCurrentAmmoCount(BGSEquipIndex a_equipIndex, std::uint32_t a_count)
 		{
 			using func_t = decltype(&Actor::SetCurrentAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(725546, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(725546, 2229952) };  // VR: checked
 			return func(this, a_equipIndex, a_count);
 		}
 
@@ -1606,7 +1606,7 @@ namespace RE
 		void StartCombat(Actor* a_target, Actor* a_commandingActor = nullptr)
 		{
 			using func_t = decltype(&Actor::StartCombat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(765218, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(765218, 2231078) };  // VR: tested
 			return func(this, a_target, a_commandingActor);
 		}
 
