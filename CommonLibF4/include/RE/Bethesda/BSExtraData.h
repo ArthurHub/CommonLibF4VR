@@ -423,7 +423,7 @@ namespace RE
 		static void NotifyOfChange(ObjectRefHandle& a_marker, MapMarkerData* a_data, std::uint32_t a_unknown, bool a_shown)
 		{
 			using func_t = decltype(&TravelMarkerStateChange::NotifyOfChange);
-			static REL::Relocation<func_t> func{ REL::ID(1435139) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1435139, 2232872) };  // VR: tested
 			return func(a_marker, a_data, a_unknown, a_shown);
 		}
 	};

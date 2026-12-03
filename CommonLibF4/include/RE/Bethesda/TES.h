@@ -16,7 +16,7 @@ namespace RE
 		// The game keeps it across a load until it quits.
 		[[nodiscard]] static bool IsCollisionDisabled()
 		{
-			static REL::Relocation<bool*> collisionDisabled{ REL::ID(1206662) };  // VR: tested
+			static REL::Relocation<bool*> collisionDisabled{ REL::RelocationID(1206662, 2689031, 1206662, 4796317) };  // VR: tested
 			return *collisionDisabled;
 		}
 
@@ -25,7 +25,7 @@ namespace RE
 		void ToggleCollision()
 		{
 			using func_t = decltype(&TES::ToggleCollision);
-			static REL::Relocation<func_t> func{ REL::ID(551325) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(551325, 2192101) };  // VR: tested
 			return func(this);
 		}
 	};

@@ -1584,14 +1584,14 @@ namespace RE
 		void CellRefLockEnter()
 		{
 			using func_t = decltype(&TESObjectCELL::CellRefLockEnter);
-			static REL::Relocation<func_t> func{ REL::ID(863785) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(863785, 2200453) };  // VR: tested
 			return func(this);
 		}
 
 		void CellRefLockLeave()
 		{
 			using func_t = decltype(&TESObjectCELL::CellRefLockLeave);
-			static REL::Relocation<func_t> func{ REL::ID(504673) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(504673, 2200454) };  // VR: tested
 			return func(this);
 		}
 

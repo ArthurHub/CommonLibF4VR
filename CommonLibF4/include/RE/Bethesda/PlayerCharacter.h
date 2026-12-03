@@ -468,7 +468,7 @@ namespace RE
 		bool CenterOnCell(const char* a_editorID, TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&PlayerCharacter::CenterOnCell);
-			static REL::Relocation<func_t> func{ REL::ID(972168) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(972168, 2232904) };  // VR: tested
 			return func(this, a_editorID, a_cell);
 		}
 
@@ -545,7 +545,7 @@ namespace RE
 		void RaiseLevelTo(std::uint32_t a_level)
 		{
 			using func_t = decltype(&PlayerCharacter::RaiseLevelTo);
-			static REL::Relocation<func_t> func{ REL::ID(699563) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(699563, 2232969) };  // VR: tested
 			return func(this, a_level);
 		}
 
@@ -569,7 +569,7 @@ namespace RE
 		void SetDifficultyLevel(DIFFICULTY_LEVEL a_level, bool a_force, bool a_updateHardcoreSettings)
 		{
 			using func_t = decltype(&PlayerCharacter::SetDifficultyLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(657344, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(657344, 2233057) };  // VR: tested
 			return func(this, a_level, a_force, a_updateHardcoreSettings);
 		}
 
@@ -584,7 +584,7 @@ namespace RE
 		static void SetGodMode(bool a_on)
 		{
 			using func_t = decltype(&PlayerCharacter::SetGodMode);
-			static REL::Relocation<func_t> func{ REL::ID(593915) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(593915, 2232985) };  // VR: tested
 			return func(a_on);
 		}
 
@@ -592,7 +592,7 @@ namespace RE
 		static void SetImmortal(bool a_on)
 		{
 			using func_t = decltype(&PlayerCharacter::SetImmortal);
-			static REL::Relocation<func_t> func{ REL::VariantID(61648, 0, 0xF0DB70) };  // VR: tested (the VR address library lacks it; the console's tim calls it)
+			static REL::Relocation<func_t> func{ REL::VariantID(61648, 2232987, 0xF0DB70) };  // VR: tested (the VR address library lacks it; the console's tim calls it)
 			return func(a_on);
 		}
 
@@ -600,7 +600,7 @@ namespace RE
 		void SetPerkCount(std::uint8_t a_count)
 		{
 			using func_t = decltype(&PlayerCharacter::SetPerkCount);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF26F70) };  // VR: tested (Game.AddPerkPoints's native calls it)
+			static REL::Relocation<func_t> func{ REL::VariantID(616372, 2233187, 0xF26F70) };  // VR: tested (Game.AddPerkPoints's native calls it)
 			return func(this, a_count);
 		}
 

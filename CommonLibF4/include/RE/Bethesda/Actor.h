@@ -948,7 +948,7 @@ namespace RE
 		void RemoveBaseActorValue(const ActorValueInfo& a_info)
 		{
 			using func_t = decltype(&ActorValueStorage::RemoveBaseActorValue);
-			static REL::Relocation<func_t> func{ REL::ID(1401423) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1401423, 2231494) };  // VR: tested
 			return func(this, a_info);
 		}
 
@@ -1174,7 +1174,7 @@ namespace RE
 		void ClearCachedActorValues(bool a_clearBase)
 		{
 			using func_t = decltype(&Actor::ClearCachedActorValues);
-			static REL::Relocation<func_t> func{ REL::ID(1093259) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093259, 2230993) };  // VR: tested
 			return func(this, a_clearBase);
 		}
 
@@ -1323,7 +1323,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
 		{
 			using func_t = decltype(&Actor::GetFactionRank);
-			static REL::Relocation<func_t> func{ REL::RelocationID(761698, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(761698, 2230100) };  // VR: tested
 			return func(this, a_faction, a_isPlayer);
 		}
 
@@ -1550,7 +1550,7 @@ namespace RE
 		void RestoreFullHealthAndConditions()
 		{
 			using func_t = decltype(&Actor::RestoreFullHealthAndConditions);
-			static REL::Relocation<func_t> func{ REL::ID(74409) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(74409, 2229742) };  // VR: tested
 			return func(this);
 		}
 
@@ -1581,7 +1581,7 @@ namespace RE
 		void SetFactionRank(TESFaction* a_faction, std::int8_t a_rank)
 		{
 			using func_t = decltype(&Actor::SetFactionRank);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1545897, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1545897, 2230101) };  // VR: tested
 			return func(this, a_faction, a_rank);
 		}
 

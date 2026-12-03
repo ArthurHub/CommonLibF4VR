@@ -871,7 +871,7 @@ namespace RE
 		[[nodiscard]] MapMarkerData* GetMapMarkerData()
 		{
 			using func_t = decltype(&TESObjectREFR::GetMapMarkerData);
-			static REL::Relocation<func_t> func{ REL::ID(253640) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(253640, 2202644) };  // VR: tested
 			return func(this);
 		}
 
@@ -1119,7 +1119,7 @@ namespace RE
 			NiPoint3& a_angle, float a_healthPercent, bool a_forcePersist, bool a_snapToTargetZ)
 		{
 			using func_t = decltype(&PlaceAtMeFunctionBase);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1492591, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492591, 2205194) };  // VR: tested
 			return func(a_target, a_form, a_count, a_position, a_angle, a_healthPercent, a_forcePersist, a_snapToTargetZ);
 		}
 	}
