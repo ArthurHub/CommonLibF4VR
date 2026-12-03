@@ -168,35 +168,35 @@ namespace RE::BSResource::Archive2
 		ErrorCode DoOpen() override  // 01
 		{
 			using func_t = decltype(&ReaderStream::DoOpen);
-			static REL::Relocation<func_t> func{ REL::VariantID(762048, 0, 0x1BEFA40) };
+			static REL::Relocation<func_t> func{ REL::VariantID(762048, 2269280, 0x1BEFA40) };
 			return func(this);
 		}
 
 		void DoClose() override  // 02
 		{
 			using func_t = decltype(&ReaderStream::DoClose);
-			static REL::Relocation<func_t> func{ REL::VariantID(109149, 0, 0x1BEFD50) };
+			static REL::Relocation<func_t> func{ REL::VariantID(109149, 2269285, 0x1BEFD50) };
 			return func(this);
 		}
 
 		std::uint64_t DoGetKey() const override  // 03
 		{
 			using func_t = decltype(&ReaderStream::DoGetKey);
-			static REL::Relocation<func_t> func{ REL::VariantID(772817, 0, 0x1BF0090) };
+			static REL::Relocation<func_t> func{ REL::VariantID(772817, 2269288, 0x1BF0090) };
 			return func(this);
 		}
 
 		void DoClone(BSTSmartPointer<Stream>& a_result) const override  // 05
 		{
 			using func_t = decltype(&ReaderStream::DoClone);
-			static REL::Relocation<func_t> func{ REL::VariantID(855081, 0, 0x1BEF9D0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(855081, 2269279, 0x1BEF9D0) };
 			return func(this, a_result);
 		}
 
 		ErrorCode DoRead(void* a_buffer, std::uint64_t a_bytes, std::uint64_t& a_read) const override  // 06
 		{
 			using func_t = decltype(&ReaderStream::DoRead);
-			static REL::Relocation<func_t> func{ REL::VariantID(1359347, 0, 0x1BEFBB0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1359347, 2269281, 0x1BEFBB0) };
 			return func(this, a_buffer, a_bytes, a_read);
 		}
 
@@ -209,14 +209,14 @@ namespace RE::BSResource::Archive2
 		ErrorCode DoSeek(std::int64_t a_offset, SeekMode a_whence, std::uint64_t& a_pos) const override  // 09
 		{
 			using func_t = decltype(&ReaderStream::DoSeek);
-			static REL::Relocation<func_t> func{ REL::VariantID(1000164, 0, 0x1BEFC50) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1000164, 2269282, 0x1BEFC50) };
 			return func(this, a_offset, a_whence, a_pos);
 		}
 
 		ErrorCode DoPrefetchAll(std::uint32_t a_priority) const override  // 0E
 		{
 			using func_t = decltype(&ReaderStream::DoPrefetchAll);
-			static REL::Relocation<func_t> func{ REL::VariantID(1518821, 0, 0x1BEFD10) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1518821, 2269390, 0x1BEFD10) };
 			return func(this, a_priority);
 		}
 
@@ -229,7 +229,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode DoCreateAsync(BSTSmartPointer<AsyncStream>& a_result) const override  // 10
 		{
 			using func_t = decltype(&ReaderStream::DoCreateAsync);
-			static REL::Relocation<func_t> func{ REL::VariantID(893405, 0, 0x1BEFDE0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(893405, 2269287, 0x1BEFDE0) };
 			return func(this, a_result);
 		}
 
@@ -272,14 +272,14 @@ namespace RE::BSResource::Archive2
 		ErrorCode DoOpen() override  // 01
 		{
 			using func_t = decltype(&AsyncReaderStream::DoOpen);
-			static REL::Relocation<func_t> func{ REL::VariantID(1401160, 0, 0x1BF79B0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1401160, 2269387, 0x1BF79B0) };
 			return func(this);
 		}
 
 		void DoClose() override  // 02
 		{
 			using func_t = decltype(&AsyncReaderStream::DoClose);
-			static REL::Relocation<func_t> func{ REL::VariantID(883012, 0, 0x1BF78F0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(883012, 2269380, 0x1BF78F0) };
 			return func(this);
 		}
 
@@ -287,7 +287,7 @@ namespace RE::BSResource::Archive2
 			BSTSmartPointer<AsyncStream>& a_result) const override  // 05
 		{
 			using func_t = decltype(&AsyncReaderStream::DoClone);
-			static REL::Relocation<func_t> func{ REL::VariantID(803750, 0, 0x1BF7840) };
+			static REL::Relocation<func_t> func{ REL::VariantID(803750, 2269379, 0x1BF7840) };
 			return func(this, a_result);
 		}
 
@@ -297,7 +297,7 @@ namespace RE::BSResource::Archive2
 			std::uint64_t a_offset) const override  // 06
 		{
 			using func_t = decltype(&AsyncReaderStream::DoStartRead);
-			static REL::Relocation<func_t> func{ REL::VariantID(1215072, 0, 0x1BF7A90) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1215072, 2269395, 0x1BF7A90) };
 			return func(this, a_buffer, a_bytes, a_offset);
 		}
 
@@ -307,7 +307,7 @@ namespace RE::BSResource::Archive2
 			std::uint64_t        a_offset) const override  // 07
 		{
 			using func_t = decltype(&AsyncReaderStream::DoStartPacketAlignedBufferedRead);
-			static REL::Relocation<func_t> func{ REL::VariantID(603387, 0, 0x1BF7A40) };
+			static REL::Relocation<func_t> func{ REL::VariantID(603387, 2269394, 0x1BF7A40) };
 			return func(this, a_buffer, a_bytes, a_offset);
 		}
 

@@ -314,7 +314,7 @@ namespace RE
 		hknpBodyId CreateBody(hknpBodyCinfo& a_cinfo, std::int32_t a_additionMode = 1, std::uint8_t a_flags = 0)
 		{
 			typedef hknpBodyId*            func_t(hknpWorld*, hknpBodyId*, hknpBodyCinfo&, std::int32_t, std::uint8_t);
-			static REL::Relocation<func_t> func{ REL::ID(72830) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(72830, 2255680) };
 			hknpBodyId                     bodyId;
 			func(this, &bodyId, a_cinfo, a_additionMode, a_flags);
 			return bodyId;
@@ -463,7 +463,7 @@ namespace RE
 		void SetBodyMotion(hknpBodyId a_bodyId, std::uint32_t a_motionId)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::ID(618186) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(618186, 2255634) };
 			func(this, a_bodyId, a_motionId);
 		}
 
@@ -749,7 +749,7 @@ namespace RE
 		void EnableBodyFlags(hknpBodyId a_bodyId, std::uint32_t a_flags, std::int32_t a_rebuildCachesMode = 1)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(987833) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(987833, 2255635) };
 			func(this, a_bodyId, a_flags, a_rebuildCachesMode);
 		}
 
@@ -761,7 +761,7 @@ namespace RE
 		void DisableBodyFlags(hknpBodyId a_bodyId, std::uint32_t a_flags, std::int32_t a_rebuildCachesMode = 1)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(1506647) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1506647, 2255636) };
 			func(this, a_bodyId, a_flags, a_rebuildCachesMode);
 		}
 

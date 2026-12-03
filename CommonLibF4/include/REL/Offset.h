@@ -28,21 +28,35 @@ namespace REL
 		std::size_t _offset{ 0 };
 	};
 
+	/**
+	 * An offset in each runtime. On 1.11.x (AE) it is the NG offset unless the fourth argument gives its own.
+	 */
 	class VariantOffset
 	{
 	public:
 		constexpr VariantOffset() noexcept = default;
 
 		explicit constexpr VariantOffset(
+			std::size_t a_f4Offset,
+			std::size_t a_ngOffset,
+			std::size_t a_vrOffset) noexcept :
+			VariantOffset(a_f4Offset, a_ngOffset, a_vrOffset, a_ngOffset)
+		{}
+
+		explicit constexpr VariantOffset(
 			[[maybe_unused]] std::size_t a_f4Offset,
 			[[maybe_unused]] std::size_t a_ngOffset,
-			[[maybe_unused]] std::size_t a_vrOffset) noexcept
+			[[maybe_unused]] std::size_t a_vrOffset,
+			[[maybe_unused]] std::size_t a_aeOffset) noexcept
 		{
 #ifdef ENABLE_FALLOUT_F4
 			_f4Offset = a_f4Offset;
 #endif
 #ifdef ENABLE_FALLOUT_NG
 			_ngOffset = a_ngOffset;
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			_aeOffset = a_aeOffset;
 #endif
 #ifdef ENABLE_FALLOUT_VR
 			_vrOffset = a_vrOffset;
@@ -61,6 +75,10 @@ namespace REL
 #ifdef ENABLE_FALLOUT_NG
 			case Module::Runtime::NG:
 				return _ngOffset;
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			case Module::Runtime::AE:
+				return _aeOffset;
 #endif
 #ifdef ENABLE_FALLOUT_F4
 			case Module::Runtime::F4:
@@ -85,6 +103,9 @@ namespace REL
 #endif
 #ifdef ENABLE_FALLOUT_NG
 		std::size_t _ngOffset{ 0 };
+#endif
+#ifdef ENABLE_FALLOUT_AE
+		std::size_t _aeOffset{ 0 };
 #endif
 #ifdef ENABLE_FALLOUT_VR
 		std::size_t _vrOffset{ 0 };

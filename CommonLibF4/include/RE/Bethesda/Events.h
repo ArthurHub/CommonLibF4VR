@@ -96,7 +96,7 @@ namespace RE
 		static void InitSDM()
 		{
 			using func_t = decltype(&BSThreadEvent::InitSDM);
-			static REL::Relocation<func_t> func{ REL::ID(1425097) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1425097, 2268180) };
 			return func();
 		}
 	};
@@ -125,7 +125,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(421543) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(421543, 2707340) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -148,7 +148,7 @@ namespace RE
 
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(344866) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(344866, 2695041, 344866, 4802332) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -201,7 +201,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(696410, 2696196) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(696410, 2696196, 696410, 4803487) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -218,7 +218,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(1226590) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1226590, 2695540, 1226590, 4802831) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -249,7 +249,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(787908) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(787908, 2695542, 787908, 4802833) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -266,7 +266,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(683142) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(683142, 2694697, 683142, 4801988) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -316,7 +316,7 @@ namespace RE
 			const InventoryUserUIInterfaceEntry& a_entry)
 		{
 			using func_t = decltype(&InventoryItemDisplayData::ctor);
-			static REL::Relocation<func_t> func{ REL::ID(679373) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(679373, 2222612) };
 			return func(this, a_inventoryRef, a_entry);
 		}
 	};
@@ -334,7 +334,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<LocksPicked::Event>* GetEventSource()
 		{
 			using func_t = decltype(&LocksPicked::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::ID(594991) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(594991, 2249292) };
 			return func();
 		}
 	};
@@ -379,7 +379,7 @@ namespace RE
 
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(685859) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(685859, 2697359, 685859, 4804734) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -400,7 +400,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1140080, 2696280) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1140080, 2696280, 1140080, 4803571) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -440,7 +440,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(120809) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(120809, 2701547) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -534,7 +534,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TerminalHacked::Event>* GetEventSource()
 		{
 			using func_t = decltype(&TerminalHacked::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(425579, 0, 0xF33090) };
+			static REL::Relocation<func_t> func{ REL::VariantID(425579, 2233751, 0xF33090) };
 			return func();
 		}
 	};
@@ -546,7 +546,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESActivateEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESActivateEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(166230, 0, 0x42A390) };
+			static REL::Relocation<func_t> func{ REL::VariantID(166230, 2201819, 0x42A390) };
 			return func();
 		}
 
@@ -562,7 +562,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESContainerChangedEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESContainerChangedEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::ID(242538) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(242538, 2201832) };
 			return func();
 		}
 
@@ -598,7 +598,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESEnterSneakingEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESEnterSneakingEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(0, 2201837) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(28138, 2201837) };
 			return func();
 		}
 
@@ -613,7 +613,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESEquipEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESEquipEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1251703, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251703, 2201838) };  // VR: checked
 			return func();
 		}
 
@@ -750,7 +750,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESHitEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESHitEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411899, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411899, 2201886) };  // VR: checked
 			return func();
 		}
 
@@ -771,7 +771,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESMagicEffectApplyEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESMagicEffectApplyEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(1327824, 0, 0x42B790) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1327824, 2201851, 0x42B790) };  // VR: checked
 			return func();
 		}
 
@@ -803,7 +803,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESSwitchRaceCompleteEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESSwitchRaceCompleteEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(0, 2201874) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(976262, 2201874) };
 			return func();
 		}
 
@@ -829,7 +829,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::ID(1067039) };
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1067039, 2694428, 1067039, 4801719) };
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -878,7 +878,7 @@ namespace RE
 	public:
 		[[nodiscard]] static TESInitScriptEventSource* GetSingleton()
 		{
-			static REL::Relocation<TESInitScriptEventSource*> singleton{ REL::VariantID(485633, 2691330, 0x5A398F0) };  // VR: checked
+			static REL::Relocation<TESInitScriptEventSource*> singleton{ REL::VariantID(444105, 2691330, 0x5A398F0, 4798623) };  // VR: checked
 			return singleton.get();
 		}
 	};

@@ -15,14 +15,14 @@ namespace RE
 
 		[[nodiscard]] static MenuCursor* GetSingleton()
 		{
-			static REL::Relocation<MenuCursor**> singleton{ REL::ID(695696) };
+			static REL::Relocation<MenuCursor**> singleton{ REL::RelocationID(695696, 2696546, 695696, 4803837) };
 			return *singleton;
 		}
 
 		void CenterCursor()
 		{
 			using func_t = decltype(&MenuCursor::CenterCursor);
-			static REL::Relocation<func_t> func{ REL::ID(1107298) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1107298, 2287473) };
 			return func(this);
 		}
 
@@ -40,21 +40,29 @@ namespace RE
 		void RegisterCursor()
 		{
 			using func_t = decltype(&MenuCursor::RegisterCursor);
-			static REL::Relocation<func_t> func{ REL::ID(1318193) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1318193, 2287475) };
 			return func(this);
 		}
 
 		void SetCursorConstraintsRaw(std::uint32_t a_tlx, std::uint32_t a_tly, std::uint32_t a_width, std::uint32_t a_height)
 		{
 			using func_t = decltype(&MenuCursor::SetCursorConstraintsRaw);
-			static REL::Relocation<func_t> func{ REL::VariantID(907092, 0, 0x219DEA0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(907092, 2287480, 0x219DEA0) };
 			return func(this, a_tlx, a_tly, a_width, a_height);
+		}
+
+		// places the cursor, in the screen's pixels within its constraints, and tells the registered cursors where it is
+		void SetCursorPos(std::int32_t a_x, std::int32_t a_y)
+		{
+			using func_t = decltype(&MenuCursor::SetCursorPos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(865628, 2287488) };  // VR: checked
+			return func(this, a_x, a_y);
 		}
 
 		void UnregisterCursor()
 		{
 			using func_t = decltype(&MenuCursor::UnregisterCursor);
-			static REL::Relocation<func_t> func{ REL::ID(1225249) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225249, 2287486) };
 			return func(this);
 		}
 

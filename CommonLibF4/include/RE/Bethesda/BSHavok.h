@@ -53,8 +53,15 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::bhkWorld };
 
 		// add
-		virtual bool Update(std::uint32_t a_updateFlags);  // 28
-		virtual void Init(const hknpWorldCinfo& a_info);   // 29
+		bool Update(std::uint32_t a_updateFlags)  // 28
+		{
+			return REL::RelocateVirtual<decltype(&bhkWorld::Update)>(0x28, 0x2A, this, a_updateFlags);
+		}
+
+		void Init(const hknpWorldCinfo& a_info)  // 29
+		{
+			REL::RelocateVirtual<decltype(&bhkWorld::Init)>(0x29, 0x2B, this, a_info);
+		}
 
 		/// Remove all physics objects attached to a NiAVObject (and optionally its children).
 		///
@@ -139,7 +146,7 @@ namespace RE
 		static bool SetMotion(NiAVObject* a_object, hknpMotionPropertiesId::Preset a_type, bool a_param3, bool a_param4, bool a_param5)
 		{
 			using func_t = decltype(&bhkWorld::SetMotion);
-			static REL::Relocation<func_t> func{ REL::ID(357289) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(357289, 2277723) };  // VR: checked
 			return func(a_object, a_type, a_param3, a_param4, a_param5);
 		}
 
@@ -152,7 +159,7 @@ namespace RE
 		void EnableCollision(NiAVObject* a_object, bool a_enable, bool a_param3, bool a_param4)
 		{
 			using func_t = decltype(&bhkWorld::EnableCollision);
-			static REL::Relocation<func_t> func{ REL::ID(50037) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(50037, 2277730) };
 			return func(this, a_object, a_enable, a_param3, a_param4);
 		}
 

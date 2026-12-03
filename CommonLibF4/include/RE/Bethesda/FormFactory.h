@@ -36,7 +36,7 @@ namespace RE
 			-> std::span<IFormFactory*, std::to_underlying(ENUM_FORM_ID::kTotal)>
 		{
 			constexpr auto                                len = std::to_underlying(ENUM_FORM_ID::kTotal);
-			static REL::Relocation<IFormFactory*(*)[len]> factories{ REL::RelocationID(228366, 2689177) };
+			static REL::Relocation<IFormFactory*(*)[len]> factories{ REL::RelocationID(228366, 2689177, 228366, 4796464) };
 			return { *factories };
 		}
 	};

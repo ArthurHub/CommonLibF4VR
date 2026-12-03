@@ -62,7 +62,7 @@ namespace RE
 
 		[[nodiscard]] static BGSInventoryInterface* GetSingleton()
 		{
-			static REL::Relocation<BGSInventoryInterface**> singleton{ REL::RelocationID(501899, 2689299) };
+			static REL::Relocation<BGSInventoryInterface**> singleton{ REL::RelocationID(501899, 2689299, 501899, 4796586) };
 			return *singleton;
 		}
 

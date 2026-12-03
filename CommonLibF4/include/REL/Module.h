@@ -42,7 +42,13 @@ namespace REL
 			/**
 			 * The FALLOUT runtime is FALLOUT VR.
 			 */
-			VR = 1 << 2
+			VR = 1 << 2,
+
+			/**
+			 * The FALLOUT runtime is a 1.11.x FALLOUT release (Anniversary Edition, 1.11.137 and later). It is a Next
+			 * Generation runtime too: IsNG() is true on it, and an address takes its NG ID unless it gives one for AE.
+			 */
+			AE = 1 << 3
 		};
 		[[nodiscard]] static Module& get()
 		{
@@ -71,7 +77,7 @@ namespace REL
 		{
 #if (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_VR))
 			return Runtime::F4;
-#elif (!defined(ENABLE_FALLOUT_F4) && !defined(ENABLE_FALLOUT_VR))
+#elif (!defined(ENABLE_FALLOUT_F4) && !defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_AE))
 			return Runtime::NG;
 #elif (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4))
 			return Runtime::VR;
@@ -81,11 +87,21 @@ namespace REL
 		}
 
 		/**
-		 * Returns whether the current FALLOUT runtime is a post-Nextgen Update Fallout release.
+		 * Returns whether the current FALLOUT runtime is a post-Nextgen Update Fallout release: 1.10.980 and later,
+		 * 1.11.x among them.
 		 */
 		[[nodiscard]] static FALLOUT_REL bool IsNG() noexcept
 		{
-			return GetRuntime() == Runtime::NG;
+			return GetRuntime() == Runtime::NG || GetRuntime() == Runtime::AE;
+		}
+
+		/**
+		 * Returns whether the current FALLOUT runtime is a 1.11.x Fallout release, for the few places that differ
+		 * from 1.10.980 and later.
+		 */
+		[[nodiscard]] static FALLOUT_REL bool IsAE() noexcept
+		{
+			return GetRuntime() == Runtime::AE;
 		}
 
 		/**

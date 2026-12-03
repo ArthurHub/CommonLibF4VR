@@ -87,13 +87,21 @@ namespace REL
 			stl::report_and_fail(std::format("failed to open: {}", path));
 		}
 
-		if (version == Version{ 1, 10, 980 }) {
+		// Address Library files that were published broken and replaced, by their SHA-512, as libxse's CommonLib refuses
+		// them: 1.10.980's was not sorted, so lookups randomly fail, and 1.11.159's and 1.11.240's were invalid.
+		constexpr std::array<std::pair<Version, std::string_view>, 3> badFiles{ {
+			{ Version{ 1, 10, 980 }, "2AD60B95388F1B6E77A6F86F17BEB51D043CF95A341E91ECB2E911A393E45FE8156D585D2562F7B14434483D6E6652E2373B91589013507CABAE596C26A343F1"sv },
+			{ Version{ 1, 11, 159 }, "686D40387F638ED75AD43BB76CA14170576F1A30E91144F280987D13A3012B1CA6A4E04E6BE7A5B99E46C50332C49BE40C3D9448038E17D3D31C40E72A90AE26"sv },
+			{ Version{ 1, 11, 240 }, "5A18BE865BEB3BB3D6A6BE8C50D424D012E5CCF73A83A7837865BE31D4C1D587F74A98F82EEECAEA55B83F5C657D8DC6525DFAD250C9492E958ACF4716575094"sv },
+		} };
+
+		const auto bad = std::ranges::find(badFiles, version, &std::pair<Version, std::string_view>::first);
+		if (bad != badFiles.end()) {
 			const auto sha = SHA512({ _mmap.data(), _mmap.size() });
 			if (!sha) {
 				stl::report_and_fail(std::format("failed to hash: {}", path));
 			}
-			// Address bins are expected to be pre-sorted. This bin was released without being sorted, and will cause lookups to randomly fail.
-			if (*sha == "2AD60B95388F1B6E77A6F86F17BEB51D043CF95A341E91ECB2E911A393E45FE8156D585D2562F7B14434483D6E6652E2373B91589013507CABAE596C26A343F1"sv) {
+			if (*sha == bad->second) {
 				stl::report_and_fail(std::format(
 					"The address bin you are using ({}) is corrupted. "
 					"Please go to the Nexus page for Address Library and redownload the file corresponding to version {}.{}.{}.{}",
@@ -138,15 +146,9 @@ namespace REL
             [](auto&& a_lhs, auto&& a_rhs) {
                 return a_lhs.id < a_rhs.id;
             });
-		bool failed = false;
-		if (it == _id2offset.end()) {
-			failed = true;
-		} else if FALLOUT_REL_VR_CONSTEXPR (Module::IsVR()) {
-			if (it->id != a_id) {
-				failed = true;
-			}
-		}
-		if (failed) {
+		// Exact match only: lower_bound lands on the next ID when this one is missing, and
+		// that ID's address would be called in its place.
+		if (it == _id2offset.end() || it->id != a_id) {
 			const auto version = Module::get().version();
 			const auto str = std::format(
 				"Failed to find the id within the address library: {}\n"

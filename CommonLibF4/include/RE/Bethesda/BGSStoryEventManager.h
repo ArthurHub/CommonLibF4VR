@@ -17,7 +17,7 @@ namespace RE
 	public:
 		[[nodiscard]] static BGSStoryEventManager* GetSingleton()
 		{
-			static REL::Relocation<BGSStoryEventManager**> singleton{ REL::RelocationID(1160067, 2693504) };
+			static REL::Relocation<BGSStoryEventManager**> singleton{ REL::RelocationID(1160067, 2693504, 1160067, 4800796) };
 			return *singleton;
 		}
 
@@ -79,7 +79,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::ID(1186942) };
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1186942, 2663434) };
 			return *eventIdx;
 		}
 
@@ -99,7 +99,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::ID(701969) };
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(701969, 2663410) };
 			return *eventIdx;
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		BGSPickLockEvent* ctor(TESObjectREFR* a_actor, TESObjectREFR* a_lockRef, bool a_isCrime)
 		{
 			using func_t = decltype(&BGSPickLockEvent::ctor);
-			static REL::Relocation<func_t> func{ REL::ID(193329) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(193329, 2214021) };
 			return func(this, a_actor, a_lockRef, a_isCrime);
 		}
 	};

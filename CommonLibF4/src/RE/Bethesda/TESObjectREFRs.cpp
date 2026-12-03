@@ -13,7 +13,7 @@ namespace RE
 	TESObjectREFR* TESObjectREFR::FindReferenceFor3D(NiAVObject* a_object3D)
 	{
 		using func_t = decltype(&TESObjectREFR::FindReferenceFor3D);
-		static REL::Relocation<func_t> func{ REL::ID(766937) };
+		static REL::Relocation<func_t> func{ REL::RelocationID(766937, 2201082) };
 		return func(a_object3D);
 	}
 

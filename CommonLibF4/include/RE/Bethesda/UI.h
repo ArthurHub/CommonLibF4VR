@@ -56,7 +56,7 @@ namespace RE
 		[[nodiscard]] bool CustomRendererHasQuads(const BSFixedString& a_customRendererName)
 		{
 			using func_t = decltype(&UI::CustomRendererHasQuads);
-			static REL::Relocation<func_t> func{ REL::VariantID(1401451, 0, 0x20CC510) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1401451, 2284757, 0x20CC510) };
 			return func(this, a_customRendererName);
 		}
 
@@ -74,7 +74,7 @@ namespace RE
 
 		[[nodiscard]] static UI* GetSingleton()
 		{
-			static REL::Relocation<UI**> singleton{ REL::RelocationID(548587, 2689028) };  // VR: tested
+			static REL::Relocation<UI**> singleton{ REL::RelocationID(548587, 2689028, 548587, 4796314) };  // VR: tested
 			return *singleton;
 		}
 
@@ -109,14 +109,14 @@ namespace RE
 		void RefreshCursor()
 		{
 			using func_t = decltype(&UI::RefreshCursor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1436639, 0, 0x20CD070) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1436639, 2284772, 0x20CD070) };
 			return func(this);
 		}
 
 		void RegisterMenu(const char* a_menu, Create_t* a_create, StaticUpdate_t* a_staticUpdate = nullptr)
 		{
 			using func_t = decltype(&UI::RegisterMenu);
-			static REL::Relocation<func_t> func{ REL::ID(1519575) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1519575, 2284766) };
 			return func(this, a_menu, a_create, a_staticUpdate);
 		}
 
@@ -129,7 +129,7 @@ namespace RE
 		void UpdateControllerType()
 		{
 			using func_t = decltype(&UI::UpdateControllerType);
-			static REL::Relocation<func_t> func{ REL::ID(175796) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(175796, 2284768) };
 			return func(this);
 		}
 
@@ -165,7 +165,7 @@ namespace RE
 		inline void UpdateGamepadDependentButtonCodes(bool a_usingGamepad)
 		{
 			using func_t = decltype(&UpdateGamepadDependentButtonCodes);
-			static REL::Relocation<func_t> func{ REL::ID(190238) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(190238, 2249714, 190238, 4483350) };
 			return func(a_usingGamepad);
 		}
 	}

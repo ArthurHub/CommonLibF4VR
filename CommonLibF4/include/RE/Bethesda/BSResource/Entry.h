@@ -38,7 +38,7 @@ namespace RE
 			static bool ReleaseEntryAction(EntryBase* a_entry)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::ReleaseEntryAction);
-				static REL::Relocation<func_t> func{ REL::ID(777279) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(777279, 2269463) };
 				return func(a_entry);
 			}
 

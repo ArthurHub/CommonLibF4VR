@@ -53,12 +53,15 @@ namespace RE
 		}
 
 		// add
-		virtual BSTextureArray::Texture* IsBSTextureArray() { return nullptr; }  // 28
+		BSTextureArray::Texture* IsBSTextureArray()  // 28
+		{
+			return REL::RelocateVirtual<decltype(&NiTexture::IsBSTextureArray)>(0x28, 0x2A, this);
+		}
 
 		static void SetAllowDegrade(bool a_allow)
 		{
 			using func_t = decltype(&NiTexture::SetAllowDegrade);
-			static REL::Relocation<func_t> func{ REL::ID(948181) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(948181, 2270148) };
 			return func(a_allow);
 		}
 

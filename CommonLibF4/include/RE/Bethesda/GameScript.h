@@ -491,7 +491,7 @@ namespace RE
 
 		[[nodiscard]] static GameVM* GetSingleton()
 		{
-			static REL::Relocation<GameVM**> singleton{ REL::RelocationID(996227, 2689134) };  // VR: tested
+			static REL::Relocation<GameVM**> singleton{ REL::RelocationID(996227, 2689134, 996227, 4796420) };  // VR: tested
 			return *singleton;
 		}
 
@@ -519,7 +519,7 @@ namespace RE
 			const BSTSmartPointer<BSScript::IStackCallbackFunctor>&                       a_callback)
 		{
 			using func_t = decltype(&GameVM::SendEventToObjectAndRelated);
-			static REL::Relocation<func_t> func{ REL::ID(367992) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(367992, 2251344) };
 			return func(this, a_object, a_eventName, a_args, a_filter, a_callback);
 		}
 
@@ -696,7 +696,7 @@ namespace RE
 		inline void BindCObject(const BSTSmartPointer<BSScript::Object>& a_scriptObj, const RefrOrInventoryObj& a_cobj, BSScript::IVirtualMachine& a_vm)
 		{
 			using func_t = decltype(&BindCObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(81787, 0, 0x134BA10) };
+			static REL::Relocation<func_t> func{ REL::VariantID(81787, 2249771, 0x134BA10) };
 			return func(a_scriptObj, a_cobj, a_vm);
 		}
 

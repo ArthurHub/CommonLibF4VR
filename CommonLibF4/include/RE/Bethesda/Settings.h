@@ -351,7 +351,7 @@ namespace RE
 
 		[[nodiscard]] static GameSettingCollection* GetSingleton()
 		{
-			static REL::Relocation<GameSettingCollection**> singleton{ REL::RelocationID(8308, 2690301) };  // VR: tested
+			static REL::Relocation<GameSettingCollection**> singleton{ REL::RelocationID(8308, 2690301, 8308, 4797590) };  // VR: tested
 			return *singleton;
 		}
 

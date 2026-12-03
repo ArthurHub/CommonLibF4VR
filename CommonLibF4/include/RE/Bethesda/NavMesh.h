@@ -184,7 +184,7 @@ namespace RE
 	public:
 		static DynamicNavmesh* GetSingleton()
 		{
-			REL::Relocation<DynamicNavmesh**> singleton{ REL::RelocationID(908540, 2690147) };
+			REL::Relocation<DynamicNavmesh**> singleton{ REL::RelocationID(908540, 2690147, 908540, 4797436) };
 			return *singleton;
 		}
 

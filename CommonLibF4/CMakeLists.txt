@@ -4,11 +4,15 @@ option(F4SE_SUPPORT_XBYAK "Enables trampoline support for Xbyak." OFF)
 option(ENABLE_FALLOUT_F4 "Enable support for Fallout 4 in the dynamic runtime feature." ON)
 option(ENABLE_FALLOUT_NG "Enable support for Nextgen Update Fallout 4 in the dynamic runtime feature." ON)
 option(ENABLE_FALLOUT_VR "Enable support for Fallout 4 VR in the dynamic runtime feature." ON)
+# 1.11.x takes its IDs from Nextgen's unless an ID says otherwise, so it comes only with Nextgen
+include(CMakeDependentOption)
+cmake_dependent_option(ENABLE_FALLOUT_AE "Enable support for Fallout 4 1.11.x (Anniversary Edition) in the dynamic runtime feature." ON "ENABLE_FALLOUT_NG" OFF)
 option(BUILD_TESTS "Enable building of the unit tests." OFF)
 message("Options:")
 message("\tEnable Xbyak: ${F4SE_SUPPORT_XBYAK}")
 message("\tEnable Fallout 4: ${ENABLE_FALLOUT_F4}")
 message("\tEnable Nextgen Fallout 4: ${ENABLE_FALLOUT_NG}")
+message("\tEnable Fallout 4 1.11.x: ${ENABLE_FALLOUT_AE}")
 message("\tEnable Fallout 4 VR: ${ENABLE_FALLOUT_VR}")
 message("\tBuild Tests: ${BUILD_TESTS}")
 
@@ -66,6 +70,7 @@ target_compile_definitions(
 	"$<$<BOOL:${F4SE_SUPPORT_XBYAK}>:F4SE_SUPPORT_XBYAK=1>"
 	"$<$<BOOL:${ENABLE_FALLOUT_F4}>:ENABLE_FALLOUT_F4=1>"
 	"$<$<BOOL:${ENABLE_FALLOUT_NG}>:ENABLE_FALLOUT_NG=1>"
+	"$<$<BOOL:${ENABLE_FALLOUT_AE}>:ENABLE_FALLOUT_AE=1>"
 	"$<$<BOOL:${ENABLE_FALLOUT_VR}>:ENABLE_FALLOUT_VR=1>"
 )
 

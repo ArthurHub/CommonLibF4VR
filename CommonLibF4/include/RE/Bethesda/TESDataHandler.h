@@ -94,7 +94,7 @@ namespace RE
 
 		[[nodiscard]] static TESDataHandler* GetSingleton(bool a_VRESL = true)
 		{
-			static REL::Relocation<TESDataHandler**> singleton{ REL::RelocationID(711558, 2688883) };
+			static REL::Relocation<TESDataHandler**> singleton{ REL::RelocationID(711558, 2688883, 711558, 4796135) };
 			if (REL::Module::IsVR() && a_VRESL && !VRcompiledFileCollection) {
 				const auto VRhandle = REX::W32::GetModuleHandleW(L"falloutvresl");
 				if (VRhandle != NULL) {
@@ -142,7 +142,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA& a_data)
 		{
 			using func_t = decltype(&TESDataHandler::CreateReferenceAtLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(500304, 500304) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(500304, 2192301) };
 			return func(this, a_data);
 		}
 

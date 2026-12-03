@@ -113,7 +113,7 @@ namespace RE
 	inline void* RTDynamicCast(void* a_inptr, std::int32_t a_vfDelta, void* a_srcType, void* a_targetType, std::int32_t a_isReference)
 	{
 		using func_t = decltype(&RTDynamicCast);
-		static REL::Relocation<func_t> func{ REL::VariantID(84112, 0, 0x2991602) };
+		static REL::Relocation<func_t> func{ REL::VariantID(84112, 2725673, 0x2991602, 4818455) };
 		return func(a_inptr, a_vfDelta, a_srcType, a_targetType, a_isReference);
 	}
 

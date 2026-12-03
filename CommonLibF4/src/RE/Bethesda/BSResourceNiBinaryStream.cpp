@@ -31,49 +31,49 @@ namespace RE
 	void BSResourceNiBinaryStream::Seek(std::ptrdiff_t a_numBytes)
 	{
 		using func_t = decltype(&BSResourceNiBinaryStream::Seek);
-		static REL::Relocation<func_t> func{ REL::VariantID(358512, 0, 0x1C12F40) };  // rel id ?141B93B30
+		static REL::Relocation<func_t> func{ REL::VariantID(358512, 2269834, 0x1C12F40) };  // rel id ?141B93B30
 		return func(this, a_numBytes);
 	}
 
 	std::size_t BSResourceNiBinaryStream::DoRead(void* a_buf, std::size_t a_toRead)
 	{
 		using func_t = decltype(&BSResourceNiBinaryStream::DoRead);
-		static REL::Relocation<func_t> func{ REL::VariantID(424286, 0, 0x1C13110) };  // rel id ?141B93D00
+		static REL::Relocation<func_t> func{ REL::VariantID(424286, 2269839, 0x1C13110) };  // rel id ?141B93D00
 		return func(this, a_buf, a_toRead);
 	}
 
 	std::size_t BSResourceNiBinaryStream::DoWrite(const void* a_buf, std::size_t a_toWrite)
 	{
 		using func_t = decltype(&BSResourceNiBinaryStream::DoWrite);
-		static REL::Relocation<func_t> func{ REL::VariantID(1208863, 0, 0x1C131A0) };  // rel id ?141B93D90
+		static REL::Relocation<func_t> func{ REL::VariantID(1208863, 2269840, 0x1C131A0) };  // rel id ?141B93D90
 		return func(this, a_buf, a_toWrite);
 	}
 
 	void BSResourceNiBinaryStream::GetBufferInfo([[maybe_unused]] BufferInfo& a_buf)
 	{
 		using func_t = decltype(&BSResourceNiBinaryStream::GetBufferInfo);
-		static REL::Relocation<func_t> func{ REL::VariantID(265501, 0, 0x1C12FB0) };  // rel id ?141B93BA0
+		static REL::Relocation<func_t> func{ REL::VariantID(265501, 2269836, 0x1C12FB0) };  // rel id ?141B93BA0
 		return func(this, a_buf);
 	}
 
 	BSResourceNiBinaryStream* BSResourceNiBinaryStream::ctor(const char* a_name, bool a_writeable, BSResource::Location* a_optionalStart, bool a_fullReadHint)
 	{
 		using func_t = decltype(&BSResourceNiBinaryStream::ctor);
-		static REL::Relocation<func_t> func{ REL::ID(1198116) };  //1B93740
+		static REL::Relocation<func_t> func{ REL::RelocationID(1198116, 2269830) };  //1B93740
 		return func(this, a_name, a_writeable, a_optionalStart, a_fullReadHint);
 	}
 
 	void BSResourceNiBinaryStream::dtor()
 	{
 		using func_t = decltype(&BSResourceNiBinaryStream::dtor);
-		static REL::Relocation<func_t> func{ REL::ID(1516202) };  //1B93A00
+		static REL::Relocation<func_t> func{ REL::RelocationID(1516202, 2269832) };  //1B93A00
 		return func(this);
 	}
 
 	[[nodiscard]] BSResourceNiBinaryStream* BSResourceNiBinaryStream::BinaryStreamWithRescan(const char* a_fileName)
 	{
 		using func_t = decltype(&BSResourceNiBinaryStream::BinaryStreamWithRescan);
-		static REL::Relocation<func_t> func{ REL::ID(543595) };
+		static REL::Relocation<func_t> func{ REL::RelocationID(543595, 2205871) };
 		return func(a_fileName);
 	}
 }

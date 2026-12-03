@@ -32,10 +32,11 @@ IMAGE_BASE = 0x140000000
 ID_FILES = {"RTTI_IDs.h", "VTABLE_IDs.h", "NiRTTI_IDs.h"}
 
 RE_ID = re.compile(r"REL::ID\s*[({]\s*(\d+)\s*[)}]")
-RE_RELOCATION_ID = re.compile(r"REL::RelocationID\s*[({]\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d+)\s*)?[)}]")
-RE_VARIANT_ID = re.compile(r"REL::VariantID\s*[({]\s*(\d+)\s*,\s*(\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*[)}]")
+# a fourth value is the 1.11.x (AE) one, which VR never reads
+RE_RELOCATION_ID = re.compile(r"REL::RelocationID\s*[({]\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d+)\s*)?(?:,\s*\d+\s*)?[)}]")
+RE_VARIANT_ID = re.compile(r"REL::VariantID\s*[({]\s*(\d+)\s*,\s*(\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*(?:,\s*\d+\s*)?[)}]")
 RE_OFFSET = re.compile(r"REL::Offset\s*[({]\s*(0x[0-9A-Fa-f]+)\s*[)}]")
-RE_VARIANT_OFFSET = re.compile(r"REL::VariantOffset\s*[({]\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+)\s*[)}]")
+RE_VARIANT_OFFSET = re.compile(r"REL::VariantOffset\s*[({]\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+)\s*(?:,\s*(?:0x[0-9A-Fa-f]+|\d+)\s*)?[)}]")
 RE_MARKER = re.compile(r"//.*\bVR:\s*(tested|checked|broken)\b(?:\s*\((.*)\))?")
 RE_FUNC_NAME = re.compile(r"decltype\(\s*&\s*([\w:]+)\s*\)")
 # a relocation of a callable: Relocation<func_t>, Relocation<decltype(&...)> or Relocation<R (*)(...)>

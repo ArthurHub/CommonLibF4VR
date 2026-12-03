@@ -11,7 +11,7 @@ namespace RE
 	public:
 		[[nodiscard]] static ConsoleLog* GetSingleton()
 		{
-			static REL::Relocation<ConsoleLog**> singleton{ REL::RelocationID(689441, 2690148) };  // VR: checked
+			static REL::Relocation<ConsoleLog**> singleton{ REL::RelocationID(689441, 2690148, 689441, 4797437) };  // VR: checked
 			return *singleton;
 		}
 

@@ -89,7 +89,7 @@ namespace RE
 		hknpBodyCinfo()
 		{
 			typedef hknpBodyCinfo*         func_t(hknpBodyCinfo*);
-			static REL::Relocation<func_t> func{ REL::ID(718403) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(718403, 2255967) };
 			func(this);
 		}
 

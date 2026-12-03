@@ -79,6 +79,9 @@ namespace REL
 			case 2:  // search for 2 in 1.2.72.0
 				_runtime = Runtime::VR;
 				break;
+			case 11:  // 1.11.x
+				_runtime = Runtime::AE;
+				break;
 			default:
 				_runtime = (_version[2] > 163) ? Runtime::NG : Runtime::F4;
 			}

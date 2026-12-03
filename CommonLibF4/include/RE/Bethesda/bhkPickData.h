@@ -66,7 +66,7 @@ namespace RE
 		bhkPickData()
 		{
 			typedef bhkPickData*           func_t(bhkPickData*);
-			static REL::Relocation<func_t> func{ REL::ID(526783) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(526783, 2230668) };
 			func(this);
 		}
 
@@ -78,7 +78,7 @@ namespace RE
 		void SetStartEnd(const NiPoint3& start, const NiPoint3& end)
 		{
 			using func_t = decltype(&bhkPickData::SetStartEnd);
-			static REL::Relocation<func_t> func{ REL::ID(747470) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(747470, 2236622) };
 			return func(this, start, end);
 		}
 
@@ -87,7 +87,7 @@ namespace RE
 		void Reset()
 		{
 			using func_t = decltype(&bhkPickData::Reset);
-			static REL::Relocation<func_t> func{ REL::ID(438299) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(438299, 2277761) };
 			return func(this);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		bool HasHit()
 		{
 			using func_t = decltype(&bhkPickData::HasHit);
-			static REL::Relocation<func_t> func{ REL::ID(1181584) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1181584, 2277770) };
 			return func(this);
 		}
 
@@ -106,7 +106,7 @@ namespace RE
 		float GetHitFraction()
 		{
 			using func_t = decltype(&bhkPickData::GetHitFraction);
-			static REL::Relocation<func_t> func{ REL::ID(476687) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(476687, 2277772) };
 			return func(this);
 		}
 
@@ -115,7 +115,7 @@ namespace RE
 		int32_t GetAllCollectorRayHitSize()
 		{
 			using func_t = decltype(&bhkPickData::GetAllCollectorRayHitSize);
-			static REL::Relocation<func_t> func{ REL::ID(1288513) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1288513, 2277765) };
 			return func(this);
 		}
 
@@ -127,7 +127,7 @@ namespace RE
 		bool GetAllCollectorRayHitAt(uint32_t i, hknpCollisionResult& res)
 		{
 			using func_t = decltype(&bhkPickData::GetAllCollectorRayHitAt);
-			static REL::Relocation<func_t> func{ REL::ID(583997) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(583997, 2277766) };
 			return func(this, i, res);
 		}
 
@@ -136,7 +136,7 @@ namespace RE
 		void SortAllCollectorHits()
 		{
 			using func_t = decltype(&bhkPickData::SortAllCollectorHits);
-			static REL::Relocation<func_t> func{ REL::ID(1274842) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1274842, 2277767) };
 			return func(this);
 		}
 
@@ -146,7 +146,7 @@ namespace RE
 		NiAVObject* GetNiAVObject()
 		{
 			using func_t = decltype(&bhkPickData::GetNiAVObject);
-			static REL::Relocation<func_t> func{ REL::ID(863406) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(863406, 2277764) };
 			return func(this);
 		}
 
@@ -155,7 +155,7 @@ namespace RE
 		hknpBody* GetBody()
 		{
 			using func_t = decltype(&bhkPickData::GetBody);
-			static REL::Relocation<func_t> func{ REL::ID(1223055) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1223055, 2277762) };
 			return func(this);
 		}
 

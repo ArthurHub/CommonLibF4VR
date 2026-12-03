@@ -48,7 +48,7 @@ namespace RE
 
 		[[nodiscard]] static VATS* GetSingleton()
 		{
-			static REL::Relocation<VATS**> singleton{ REL::ID(570121) };
+			static REL::Relocation<VATS**> singleton{ REL::RelocationID(570121, 2690444, 570121, 4797733) };
 			return *singleton;
 		}
 

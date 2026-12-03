@@ -130,7 +130,7 @@ namespace RE
 		bool FindAndWriteStackData(StackDataCompareFunctor& a_compareFunc, StackDataWriteFunctor& a_writeFunc, bool a_manualMerge, ObjectRefHandle a_owner)
 		{
 			using func_t = decltype(&BGSInventoryItem::FindAndWriteStackData);
-			static REL::Relocation<func_t> func{ REL::ID(770140) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(770140, 2194123) };
 			return func(this, a_compareFunc, a_writeFunc, a_manualMerge, a_owner);
 		}
 
@@ -169,14 +169,14 @@ namespace RE
 		bool GetStackCount()
 		{
 			using func_t = decltype(&BGSInventoryItem::GetStackCount);
-			static REL::Relocation<func_t> func{ REL::ID(82050) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(82050, 2194107) };
 			return func(this);
 		}
 
 		bool IsQuestObject(std::int32_t a_stackIterations)
 		{
 			using func_t = decltype(&BGSInventoryItem::IsQuestObject);
-			static REL::Relocation<func_t> func{ REL::ID(823447) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(823447, 2194076) };
 			return func(this, a_stackIterations);
 		}
 

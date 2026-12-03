@@ -165,7 +165,7 @@ namespace RE::BGSMod
 			static void FindModsForLooseMod(TESObjectMISC* a_looseMod, BSScrapArray<BGSMod::Attachment::Mod*>& a_result)
 			{
 				using func_t = decltype(&Mod::FindModsForLooseMod);
-				static REL::Relocation<func_t> func{ REL::VariantID(410363, 0, 0x2D8890) };
+				static REL::Relocation<func_t> func{ REL::VariantID(410363, 2197524, 0x2D8890) };
 				return func(a_looseMod, a_result);
 			}
 
@@ -186,7 +186,7 @@ namespace RE::BGSMod
 			void SetLooseMod(TESObjectMISC* misc)
 			{
 				using func_t = decltype(&Mod::SetLooseMod);
-				static REL::Relocation<func_t> func{ REL::ID(123132) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(123132, 2197558) };
 				return func(this, misc);
 			}
 
@@ -249,7 +249,7 @@ namespace RE::BGSMod
 			static void CreateInstanceDataForObjectAndExtra(TESBoundObject& a_object, ExtraDataList& a_extra, const INSTANCE_FILTER* a_filter, bool a_useDefault)
 			{
 				using func_t = decltype(&Items::CreateInstanceDataForObjectAndExtra);
-				static REL::Relocation<func_t> func{ REL::ID(147297) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(147297, 2189244) };
 				return func(a_object, a_extra, a_filter, a_useDefault);
 			}
 

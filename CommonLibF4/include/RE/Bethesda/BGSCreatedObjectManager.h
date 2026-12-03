@@ -53,21 +53,21 @@ namespace RE
 
 		[[nodiscard]] static BGSCreatedObjectManager* GetSingleton()
 		{
-			static REL::Relocation<BGSCreatedObjectManager**> singleton{ REL::ID(1000678) };
+			static REL::Relocation<BGSCreatedObjectManager**> singleton{ REL::RelocationID(1000678, 2689006, 1000678, 4796296) };
 			return *singleton;
 		}
 
 		void DecrementRef(AlchemyItem* a_alchItem)
 		{
 			using func_t = decltype(&BGSCreatedObjectManager::DecrementRef);
-			static REL::Relocation<func_t> func{ REL::ID(230928) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(230928, 2228455) };
 			return func(this, a_alchItem);
 		}
 
 		void IncrementRef(AlchemyItem* a_alchItem)
 		{
 			using func_t = decltype(&BGSCreatedObjectManager::IncrementRef);
-			static REL::Relocation<func_t> func{ REL::ID(1042515) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1042515, 2228454) };
 			return func(this, a_alchItem);
 		}
 
