@@ -1039,7 +1039,7 @@ namespace RE
 		virtual void  PlayPickUpSound(TESBoundObject* a_boundObj, bool a_pickUp, bool a_use);      // 0C6
 		virtual float GetHeading() const { return data.angle.z; }                                  // 0C7
 		virtual void  SetAvoidanceDisabled([[maybe_unused]] bool a_tf) { return; }                 // 0C8
-		virtual void  DrawWeaponMagicHands(bool a_draw);                                           // 0C9
+		virtual void  DrawWeaponMagicHands(bool a_draw);                                           // 0C9 (VR: PlayerCharacter's 0xF78D10), VR: tested
 		virtual void  SetPosition(const NiPoint3& a_pos, bool a_updateCharController);             // 0CA
 		virtual void  KillDying();                                                                 // 0CB
 		virtual void  Resurrect(bool a_resetInventory, bool a_attach3D);                           // 0CC

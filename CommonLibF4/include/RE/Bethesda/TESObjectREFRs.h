@@ -776,7 +776,7 @@ namespace RE
 		void Enable(bool a_resetInventory)
 		{
 			using func_t = decltype(&TESObjectREFR::Enable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1396707, 2201150) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1396707, 2201150) };  // VR: tested
 			return func(this, a_resetInventory);
 		}
 
