@@ -131,10 +131,21 @@ namespace RE::BGSMod
 
 	namespace Attachment
 	{
+		// The game's maps by object mod: each ID is the map's address plus 8, as Mod::GetLooseMod and
+		// Mod::GetModAssociationArray read them. 1.10.984's IDs found by those reads in its binary, and the same on 1.11.240.
 		[[nodiscard]] inline BSTHashMap<const Mod*, TESObjectMISC*>& GetAllLooseMods()
 		{
-			static REL::Relocation<BSTHashMap<const Mod*, TESObjectMISC*>*> mods{ REL::ID(1108112), -0x8 };
+			static REL::Relocation<BSTHashMap<const Mod*, TESObjectMISC*>*> mods{ REL::RelocationID(1108112, 2661617), -0x8 };  // VR: tested
 			return *mods;
+		}
+
+		// Each mod's target keywords (its record's MNAM, the Mod Association keywords an item needs every one of to take
+		// it), which the game keeps here and not on the mod: Mod::CanBeUsedOnForm, the workbench's test, reads them. A mod
+		// with no entry has none.
+		[[nodiscard]] inline BSTHashMap<const Mod*, BGSTypedKeywordValueArray<KeywordType::kModAssociation>*>& GetAllModAssociations()
+		{
+			static REL::Relocation<BSTHashMap<const Mod*, BGSTypedKeywordValueArray<KeywordType::kModAssociation>*>*> map{ REL::RelocationID(1373922, 2661611), -0x8 };  // VR: tested
+			return *map;
 		}
 
 		class __declspec(novtable) Mod :
