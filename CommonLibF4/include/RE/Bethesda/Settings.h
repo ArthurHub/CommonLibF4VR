@@ -376,10 +376,15 @@ namespace RE
 			return *singleton;
 		}
 
+		// The setting a_name names, case ignored as the engine ignores it: a key takes the case it
+		// was first registered with, which can be an INI file's (SLocalSavePath:General).
 		[[nodiscard]] Setting* GetSetting(std::string_view a_name)
 		{
+			const auto sameText = [](char a_lhs, char a_rhs) {
+				return std::tolower(static_cast<unsigned char>(a_lhs)) == std::tolower(static_cast<unsigned char>(a_rhs));
+			};
 			for (auto& setting : settings) {
-				if (setting->GetKey() == a_name) {
+				if (setting && std::ranges::equal(setting->GetKey(), a_name, sameText)) {
 					return setting;
 				}
 			}
