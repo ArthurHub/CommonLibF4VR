@@ -1282,10 +1282,12 @@ namespace RE
 			return func(this, a_index, a_fireLocation);
 		}
 
+		// On 1.10.984 and 1.11.x the ID is the function 1.10.163's forwards to (1074514 there): the same arguments and
+		// result, and those builds inline the forwarder away.
 		[[nodiscard]] BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&Actor::GetCurrentWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1277201, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1277201, 2231092) };  // VR: tested
 			return func(this, a_equipIndex);
 		}
 
