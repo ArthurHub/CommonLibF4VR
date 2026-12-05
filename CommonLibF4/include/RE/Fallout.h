@@ -250,6 +250,7 @@
 #include "RE/Bethesda/VRHookSites.h"
 #include "RE/Bethesda/VRRenderCamera.h"
 #include "RE/Bethesda/VRSettings.h"
+#include "RE/Bethesda/VRViewCaster.h"
 #include "RE/Bethesda/VRWorldData.h"
 #include "RE/Bethesda/Workshop.h"
 #include "RE/Bethesda/bhkCharacterController.h"
