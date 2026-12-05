@@ -637,17 +637,41 @@ namespace RE
 		{
 			const auto root = loadedData ? loadedData->data3D.get() : nullptr;
 			const auto node = root ? root->IsNode() : nullptr;
-			return node && !node->children.empty() && node->children[0] ? static_cast<BSFlattenedBoneTree*>(node->children[0]->IsNode()) : nullptr;
+			return node ? FirstChildBoneTree(*node) : nullptr;
 		}
 
 		// The first-person skeleton's bone tree: the first child of firstPerson3D.
 		[[nodiscard]] BSFlattenedBoneTree* GetFirstPersonBoneTree() const
 		{
-			const auto node = firstPerson3D.get();
-			return node && !node->children.empty() && node->children[0] ? static_cast<BSFlattenedBoneTree*>(node->children[0]->IsNode()) : nullptr;
+			const auto node = GetFirstPerson3D().get();
+			return node ? FirstChildBoneTree(*node) : nullptr;
 		}
 
+		// firstPerson3D on every runtime (flat B78, VR FE8): a build for flat and VR at once lays the class out as
+		// VR, so its firstPerson3D member is right on VR only.
+		[[nodiscard]] NiPointer<NiNode>& GetFirstPerson3D() noexcept { return REL::RelocateMember<NiPointer<NiNode>>(this, 0xB78, 0xFE8); }
+
+		[[nodiscard]] const NiPointer<NiNode>& GetFirstPerson3D() const noexcept { return REL::RelocateMember<const NiPointer<NiNode>>(this, 0xB78, 0xFE8); }
+
 #ifdef ENABLE_FALLOUT_VR
+		// The VR node table (vrNodes, VR 6E0), null on flat, where a build for flat and VR at once still has the
+		// member but the game has no such table.
+		[[nodiscard]] VRPlayerNodes* GetVRNodes() noexcept { return REL::Module::IsVR() ? &REL::RelocateMember<VRPlayerNodes>(this, 0x6E0) : nullptr; }
+
+		[[nodiscard]] const VRPlayerNodes* GetVRNodes() const noexcept { return REL::Module::IsVR() ? &REL::RelocateMember<const VRPlayerNodes>(this, 0x6E0) : nullptr; }
+#endif
+
+	private:
+		// A skeleton root's first child as its bone tree, through NiNode's runtime-switched children.
+		[[nodiscard]] static BSFlattenedBoneTree* FirstChildBoneTree(const NiNode& a_root)
+		{
+			const auto& children = a_root.GetRuntimeData().children;
+			return !children.empty() && children[0] ? static_cast<BSFlattenedBoneTree*>(children[0]->IsNode()) : nullptr;
+		}
+
+	public:
+#ifdef ENABLE_FALLOUT_VR
+
 		// The wand node of the left hand, whichever hand is primary (vrState.leftHandedMode, which the game keeps
 		// from bLeftHandedMode:VR).
 		[[nodiscard]] NiNode* GetLeftHandWandNode() const

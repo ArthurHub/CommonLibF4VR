@@ -882,7 +882,16 @@ namespace RE
 		virtual bool            SetInIronSightsImpl(bool a_sighted) = 0;          // 25
 		virtual void            SetReloadingImpl(bool a_reloading);               // 26
 
-		[[nodiscard]] bool GetWeaponMagicDrawn() const noexcept { return weaponState >= WEAPON_STATE::kDrawn; }
+		[[nodiscard]] bool GetWeaponMagicDrawn() const noexcept { return GetWeaponState() >= WEAPON_STATE::kDrawn; }
+
+		// weaponState on every runtime: 0C:01 on flat, 0C:02 on VR (see vrMoveModeFlag). A build for flat and VR at
+		// once lays the bits out as flat, so its weaponState bit-field is right on flat only.
+		[[nodiscard]] WEAPON_STATE GetWeaponState() const noexcept
+		{
+			std::uint32_t flags = 0;
+			std::memcpy(&flags, reinterpret_cast<const std::byte*>(this) + 0x0C, sizeof(flags));
+			return static_cast<WEAPON_STATE>((flags >> (REL::Module::IsVR() ? 2 : 1)) & 7);
+		}
 
 		// members
 		std::uint32_t moveMode: 14;  // 08:00
