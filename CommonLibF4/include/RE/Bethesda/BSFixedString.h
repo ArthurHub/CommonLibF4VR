@@ -121,6 +121,12 @@ namespace RE
 			[[nodiscard]] size_type size() const noexcept { return _data ? _data->size() : 0; }
 			[[nodiscard]] size_type length() const noexcept { return _data ? _data->length() : 0; }
 
+			/**
+			 * The string's pool entry, nullptr for an empty string. Its wide flag can disagree with CharT where a plugin
+			 * interned the string through the other GetEntry, and data() then asserts: check entry()->leaf()->wide() first.
+			 */
+			[[nodiscard]] const BSStringPool::Entry* entry() const noexcept { return _data; }
+
 			template <class T>
 			[[nodiscard]] friend bool operator==(const T& a_lhs, const T& a_rhs) noexcept
 				requires(std::same_as<T, BSFixedString>)
