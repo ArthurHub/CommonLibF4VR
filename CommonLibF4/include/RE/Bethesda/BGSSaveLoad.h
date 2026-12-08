@@ -13,7 +13,6 @@ namespace RE
 	}
 
 	class BGSSaveLoadFile;
-	class BGSSaveLoadFileEntry;
 	class BSEventFlag;
 	class BSSaveDataSystemUtilityFile;
 
@@ -48,6 +47,28 @@ namespace RE
 		};  // 0
 	};
 	static_assert(sizeof(BGSNumericIDIndex) == 0x3);
+
+	// A save in the game's list of saves (BGSSaveLoadManager::saveGameList), the Load menu's rows. Only its first members
+	// are known, so it is reached through the list's pointers, never made.
+	class BGSSaveLoadFileEntry
+	{
+	public:
+		// Deletes the save as the Load menu's Delete does: BGSSaveLoadManager::DeleteSaveFile, then
+		// BGSSaveLoadManager::RemoveSaveGame, which takes this entry out of the list, so the entry is not used after.
+		// 1.10.984 and later first check that the file can go and return whether it did; that result is not kept here,
+		// so a caller checks the file.
+		void DeleteGame()
+		{
+			using func_t = decltype(&BGSSaveLoadFileEntry::DeleteGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(91575, 2227853) };  // VR: checked
+			return func(this);
+		}
+
+		// members
+		char*        fileName;            // 00 the save's file name, no folder; ".fos" may be left off
+		std::byte    pad08[0x60 - 0x08];  // 08
+		std::int32_t deviceID;            // 60 ignored on PC
+	};
 
 	class alignas(0x80) BGSSaveLoadThread :
 		public BSThread  // 00
@@ -132,6 +153,18 @@ namespace RE
 			using func_t = decltype(&BGSSaveLoadManager::QueueSaveLoadTask);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1487308, 2228080) };
 			return func(this, a_task);
+		}
+
+		// Deletes <the saves folder>\<a_fileName>.fos (".fos" added where the name lacks it) and forgets it as the most
+		// recent save; F4SE hooks it to delete the co-save as well. a_deviceID is ignored on PC. a_skipSaveDataCheck false
+		// checks again whether any save is left (hasSaveData), as the game's callers do. The list of saves keeps its entry:
+		// BGSSaveLoadFileEntry::DeleteGame, where the list has the save, takes it out too. On VR the list is built as the
+		// Load menu opens and freed as it closes (DeleteSaveGameList), so with no menu open there is no entry to remove.
+		void DeleteSaveFile(const char* a_fileName, std::int32_t a_deviceID = 0, bool a_skipSaveDataCheck = false)
+		{
+			using func_t = decltype(&BGSSaveLoadManager::DeleteSaveFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(809711, 2228033) };  // VR: tested
+			return func(this, a_fileName, a_deviceID, a_skipSaveDataCheck);
 		}
 
 		// members
