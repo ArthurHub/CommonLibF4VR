@@ -1713,8 +1713,20 @@ namespace RE
 			return func(this);
 		}
 
+		// currentMessage on every runtime (1.10.x E8, 1.11.x F0, VR F8): 1.11.x adds a byte at E8 and a dword at F8
+		// around it, so the member below is right on 1.10.x only.
+		[[nodiscard]] MessageBoxData*& GetCurrentMessage() noexcept { return REL::RelocateMember<MessageBoxData*>(this, CurrentMessageOffset()); }
+
+		[[nodiscard]] MessageBoxData* const& GetCurrentMessage() const noexcept { return REL::RelocateMember<MessageBoxData* const>(this, CurrentMessageOffset()); }
+
 		// members
 		MessageBoxData* currentMessage;  // E8
+
+	private:
+		[[nodiscard]] static std::ptrdiff_t CurrentMessageOffset() noexcept
+		{
+			return REL::Module::IsVR() ? 0xF8 : (REL::Module::IsAE() ? 0xF0 : 0xE8);
+		}
 	};
 	static_assert(sizeof(MessageBoxMenu) == 0xF0);
 
