@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+FO4-CommonLib is a fork of [alandtse/CommonLibF4](https://github.com/alandtse/CommonLibF4) (the `upstream` remote):
+the game's reverse-engineered types and addresses and the F4SE glue, for plugins of Fallout 4 VR 1.2.72 and flat
+Fallout 4 1.10.163, 1.10.984 and 1.11.240. [FO4-CommonFramework](https://github.com/ArthurHub/FO4-CommonFramework)
+carries it as a submodule, and the mods build on that. It keeps upstream's names: the CMake target
+`CommonLibF4::CommonLibF4` and the namespaces `RE`, `REL` and `F4SE`. The [README](README.md) has the builds, the
+`// VR:` markers and the tools.
+
+## Build
+
+- The `ENABLE_FALLOUT_*` options pick the runtimes. The framework builds VR alone or flat alone, devbench the cross
+  build (`FALLOUT_CROSS_VR`). Build a change in each build whose code it touches: the presets are
+  `build-debug-msvc-vcpkg-vr` / `-flat` / `-all` (configure) and `debug-msvc-vcpkg-vr` / `-flat` / `-all` (build).
+- A new or removed file: run `python CommonLibF4/scripts/glob_files.py`, which writes `RE/Fallout.h`, `F4SE/F4SE.h`
+  and `cmake/sourcelist.cmake`. CI fails on a stale one.
+- `pre-commit run --files <changed files>` formats (clang-format 16, tabs) and runs the checks.
+
+## Addresses
+
+- `REL::RelocationID(f4, ng[, vr[, ae]])`: `f4` is the 1.10.163 ID, `ng` the 1.10.984 one, `vr` the VR address
+  library's (the `f4` ID when left out, as the VR library keeps old-gen IDs), `ae` the 1.11.x one (the `ng` ID when
+  left out; `AEAddressMatch` finds where 1.11.x moved it). An address with no VR ID is a `REL::VariantID(f4, ng,
+  vrOffset)`.
+- Every relocation's line carries its `// VR:` marker (`tested`, `checked`, `broken (why)`), set in the change that
+  adds or verifies it; the meanings are in [VRAddressCheck](VRAddressCheck/README.md). Run VRAddressCheck before
+  committing a change to an address: exit 1 is a failure. Players run older VR address library CSVs than the newest,
+  so check an ID against the oldest too.
+- A call or patch site mods hook goes in `RE/Bethesda/VRHookSites.h` (flat's in `FlatHookSites.h`), with the bytes the
+  unpatched game has there. A VR-only engine piece with no ID goes in `RE/Bethesda/VR*.h`.
+
+## Layouts
+
+- A field at a different offset on flat and VR is read through an accessor that switches at runtime:
+  `REL::RelocateMember<T>(this, flatOffset, vrOffset)` or the type's `GetRuntimeData()`. A member under
+  `#ifdef ENABLE_FALLOUT_VR` is right in a VR-only build alone, since the cross build lays each type out as one game
+  (`PlayerCharacter` as VR, `ActorState`'s bits as flat).
+- A VR-only member that would break the cross build's layout is under
+  `#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)`.
+- VR's vtables shift from some slot on (`NiObject`'s by 2, `NiAVObject`'s and `NiNode`'s by 3): a NetImmerse or
+  Havok virtual is a non-virtual wrapper, `REL::RelocateVirtual<Fn>(flatSlot, vrSlot, this, ...)`, each slot read off
+  its game.
+
+## Commits and versions
+
+- Conventional Commits, as the PR title lint checks. A change that only tags relocations tested is
+  `chore: <what> tested on VR`.
+- The version is in three places that move together: `project(... VERSION)` in `CommonLibF4/CMakeLists.txt`,
+  `version-semver` in `vcpkg.json` and `version-string` in `CommonLibF4/vcpkg.json`. Every linking binary embeds it in
+  its license notice.
