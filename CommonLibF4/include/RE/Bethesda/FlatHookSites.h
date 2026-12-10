@@ -45,7 +45,7 @@ namespace RE::FlatHookSites
 
 	// Main::OnIdle's call of BGSDynamicPersistenceManager::DemoteQueuedActors, behind the same game-data-loaded gate as
 	// VR's MainUpdateFrameTick: once a frame on the main thread, in menus and while paused, before the frame is drawn.
-	// F4VR-CommonFramework's frame tick on flat.
+	// FO4-CommonFramework's frame tick on flat.
 	inline constexpr CallSite MainUpdateFrameTick{
 		REL::RelocationID(633524, 2228917),  // Main::OnIdle
 		REL::VariantOffset(0x210, 0x492, 0),

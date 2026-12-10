@@ -285,7 +285,7 @@ global>, false)`.
    use. The layout is the work.
 5. **Add the `BSLight` functions without an address-library ID.** `SetShape` `0x286F9B0` (rebuilds
    the light volume; returns early for an unchanged type), `SetCameraFrustum` `0x286F180`, and the
-   light factory `0x27E9CD0`. They live in F4VR-CommonFramework's `F4VROffsets.h` for now. They need
+   light factory `0x27E9CD0`. They live in FO4-CommonFramework's `F4VROffsets.h` for now. They need
    flat IDs, or `VariantID` with only a VR offset.
 6. **Fix `PlayerCharacter::TogglePipBoyLight(bool)`.** The function takes no argument (`520007`,
    `0xF27720` ignores `rdx`). Its signature was left alone to avoid breaking callers.

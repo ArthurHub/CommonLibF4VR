@@ -1,6 +1,6 @@
 # VR address check
 
-`vr_address_check.py` checks every address CommonLibF4VR uses on Fallout 4 VR against the game, with no game
+`vr_address_check.py` checks every address FO4-CommonLib uses on Fallout 4 VR against the game, with no game
 running. It needs Python 3 and nothing else.
 
 ```

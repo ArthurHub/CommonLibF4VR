@@ -1,10 +1,10 @@
-# Havok Physics API Additions for CommonLibF4VR
+# Havok Physics API Additions for FO4-CommonLib
 
 All addresses confirmed via Ghidra RE on `Fallout4VR.exe.unpacked.exe`. REL::IDs verified against `fo4_database.csv`.
 
 ## Overview
 
-This documents the comprehensive Havok 2014 (New Physics / hknp) API additions made to CommonLibF4VR. These additions provide the first complete, open-source Havok physics interface for Fallout 4 / FO4VR modding, enabling:
+This documents the comprehensive Havok 2014 (New Physics / hknp) API additions made to FO4-CommonLib. These additions provide the first complete, open-source Havok physics interface for Fallout 4 / FO4VR modding, enabling:
 
 - **Raycasting** — world-space ray queries with collision filtering
 - **Body creation/destruction** — create custom physics bodies (hand colliders, projectiles, etc.)
@@ -262,7 +262,7 @@ Headers registered in:
 
 ## Additional Addresses Not Yet in Headers
 
-These are mapped in `E:/fo4dev/.claude/skills/fo4vr-havok-physics/GHIDRA_CONFIRMED_ADDRESSES.md` but not yet wrapped in CommonLibF4VR headers:
+These are mapped in the author's own Ghidra notes, outside this repo, but not yet wrapped in FO4-CommonLib headers:
 
 **hknpBSWorld (Bethesda world wrapper):**
 - `setBodyCollisionFilterInfo(bodyId, filterInfo, rebuildMode)` — REL::ID(101950)
@@ -423,4 +423,4 @@ for (uint32_t i = 1; i < 2048; i++) {  // skip body 0 (world body)
 
 ## Full Address Reference
 
-See `E:/fo4dev/.claude/skills/fo4vr-havok-physics/GHIDRA_CONFIRMED_ADDRESSES.md` for 150+ confirmed function addresses with REL::IDs, organized by category.
+The author's own Ghidra notes, outside this repo, hold 150+ confirmed function addresses with REL::IDs, organized by category.

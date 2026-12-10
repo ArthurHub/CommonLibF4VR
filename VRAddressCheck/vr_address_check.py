@@ -1,5 +1,5 @@
 """
-Check every address CommonLibF4VR uses on Fallout 4 VR against the game, with no game running.
+Check every address FO4-CommonLib uses on Fallout 4 VR against the game, with no game running.
 
 For each relocation in the headers (REL::ID, RelocationID, VariantID, Offset, VariantOffset), the VR address is
 resolved the way REL does it at runtime (an ID through the VR address library CSV, an offset as is) and checked
@@ -265,7 +265,7 @@ def main():
         special.append((f"VRSettings::{m.group(1)}", rva, "ok" if actual == expected else f"name '{actual}' != '{expected}'"))
 
     out = []
-    out.append("# CommonLibF4VR VR address check\n")
+    out.append("# FO4-CommonLib VR address check\n")
     out.append(f"{len(entries)} relocations in the headers, {sum(1 for e in entries if e['table'])} of them in the RTTI / vtable ID tables.\n")
     out.append("| Result | Count |\n|---|---|")
     for status, count in status_counts.most_common():

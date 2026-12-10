@@ -58,7 +58,7 @@ namespace RE::VRHookSites
 
 	// Main loop, Main::OnIdle and the update it runs. VR: checked, unless marked.
 
-	// Once a frame on the main thread, a call to a small lock helper; F4VR-CommonFramework's frame tick.  // VR: tested
+	// Once a frame on the main thread, a call to a small lock helper; FO4-CommonFramework's frame tick.  // VR: tested
 	inline constexpr CallSite MainUpdateFrameTick{ 0xD8405E, 0xD3C820 };
 	// Main::OnIdle's call of the VR locomotion step; FRIK's smooth movement.  // VR: tested
 	inline constexpr CallSite OnIdleVRMovement{ 0xD83EC4, 0x1BA7BA0 };

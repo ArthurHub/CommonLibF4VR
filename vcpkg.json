@@ -4,7 +4,7 @@
   "version-semver": "2.0.0",
   "port-version": 0,
   "description": "A reverse engineered resource for developing F4SE plugins for Fallout 4",
-  "homepage": "https://github.com/alandtse/CommonLibF4",
+  "homepage": "https://github.com/ArthurHub/FO4-CommonLib",
   "license": "GPL-3.0-or-later",
   "supports": "windows & x64",
   "dependencies": [

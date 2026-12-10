@@ -124,7 +124,7 @@ namespace RE
 			std::uint32_t unk58;  // 58 — set to 0 in ctor
 			std::uint32_t unk5C;  // 5C — set to 0 in ctor
 
-			// +0x60: Skin-to-root transform (NiTransform = 0x40 bytes in CommonLibF4VR)
+			// +0x60: Skin-to-root transform (NiTransform = 0x40 bytes in FO4-CommonLib)
 			// Constructor loads identity matrix from DAT_ globals, scale = 1.0f at +0x9C
 			NiTransform skinToRootTransform;  // 60 — ends at A0
 

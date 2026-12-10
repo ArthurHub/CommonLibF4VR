@@ -320,7 +320,7 @@ namespace RE
 	{
 	public:
 		// f4sevr-port: SDK GameReferences.h declares only `kFlag_PhysicsInitialized = 1`
-		// on this `flags` field. CommonLibF4VR had the field but no named bits.
+		// on this `flags` field. FO4-CommonLib had the field but no named bits.
 		enum LoadedDataFlags : std::uint16_t
 		{
 			kLoadedDataFlag_PhysicsInitialized = 1u << 0,
@@ -651,7 +651,7 @@ namespace RE
 		// (f4sevr is the authoritative interpretation for VR). The return is a pointer to the
 		// 8-byte BSTSmartPointer<BipedAnim> field on Actor (or PlayerCharacter::firstPersonBipedAnim
 		// when bFirstPerson=true) — bit-equivalent to f4sevr's ActorEquipData** but typed via
-		// CommonLibF4VR's BipedAnim. CollectPickNodes had zero callers in CommonLibF4VR, so the
+		// FO4-CommonLib's BipedAnim. CollectPickNodes had zero callers in FO4-CommonLib, so the
 		// rename is safe.
 		virtual BSTSmartPointer<BipedAnim>*       GetEquipData(bool a_firstPerson);                                                                                                                                                // A0
 		virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;                                                                                                                                                                // A2
@@ -1060,17 +1060,17 @@ namespace RE
 	static_assert(offsetof(TESObjectREFR, extraList) == 0x100);
 
 	// f4sevr-port: name aliases for callers migrating from F4SEVR::TESObjectREFR /
-	// F4SEVR::Actor. These forward to the (already-virtual) CommonLibF4VR methods at the
+	// F4SEVR::Actor. These forward to the (already-virtual) FO4-CommonLib methods at the
 	// matching vtable slot, so they dispatch to the same physical game function. Defined
 	// as inline non-virtual to avoid changing the C++ source-level vtable layout.
 	//
-	//   f4sevr name (slot)     ↔ CommonLibF4VR name
+	//   f4sevr name (slot)     ↔ FO4-CommonLib name
 	//   GetMarkerPosition (7B) ↔ GetLookingAtLocation
 	//   GetActorRootNode  (8B) ↔ Get3D(bool)
 	//   GetObjectRootNode (8C) ↔ Get3D()
 	//   GetActorRace      (91) ↔ GetVisualsRace
 	//
-	// NiNode* returns use reinterpret_cast on the NiAVObject* that CommonLibF4VR exposes;
+	// NiNode* returns use reinterpret_cast on the NiAVObject* that FO4-CommonLib exposes;
 	// the runtime always returns a NiNode here per f4sevr's signature, and NiNode is
 	// single-inheritance from NiAVObject so the bit-cast is correct.
 	inline void GetMarkerPosition(const TESObjectREFR& a_ref, NiPoint3* a_outPos)
@@ -1096,7 +1096,7 @@ namespace RE
 	}
 
 	// f4sevr-port: SDK GameReferences.cpp:25 — returns the raw handle ID for a TESObjectREFR.
-	// CommonLibF4VR has the equivalent functionality via `ObjectRefHandle{refr}` followed by
+	// FO4-CommonLib has the equivalent functionality via `ObjectRefHandle{refr}` followed by
 	// `.native_handle()` (the BSPointerHandle constructor calls the same game RVA internally).
 	// This wrapper preserves the f4sevr API surface, including the refcount==0 → invalid-handle
 	// short-circuit. Returns the default invalid handle value for null/dead refs.

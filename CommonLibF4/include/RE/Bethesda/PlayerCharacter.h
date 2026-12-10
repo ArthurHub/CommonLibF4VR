@@ -196,7 +196,7 @@ namespace RE
 
 #ifdef ENABLE_FALLOUT_VR
 	// f4sevr-port: the VR-only wand / HMD node table PlayerCharacter carries inline at 6E0, which the
-	// flat game has no counterpart for. FRIK found it first; F4VR-CommonFramework re-exports it.
+	// flat game has no counterpart for. FRIK found it first; FO4-CommonFramework re-exports it.
 	//
 	// The names are the engine own ones. Most were read out of Fallout4VR.exe 1.2.72, where the VR node
 	// setup at 0xEF21DD creates a node, stores it in its slot and calls SetName with a string literal;

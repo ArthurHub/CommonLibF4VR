@@ -1,9 +1,24 @@
-# CommonLib F4 VR
+# FO4-CommonLib
 
-This is a VR split of CommonLibF4 from [alandtse/CommonLibF4](https://github.com/alandtse/CommonLibF4) as
-1. VR and pre-NG stopped getting updates.
-2. Almost all CommonLibF4 updates are in [libxse/commonlibf4](https://github.com/libxse/commonlibf4) that doesn't support VR.
-3. Multi-targetting while VR speciffic fixes is hard and not worth it at this point (IMHO).
+A fork of [alandtse/CommonLibF4](https://github.com/alandtse/CommonLibF4) for F4SE plugins of Fallout 4 VR (1.2.72)
+and flat Fallout 4 (1.10.163, 1.10.984 and 1.11.240). It goes its own way because:
+1. VR and pre-NG stopped getting updates upstream.
+2. Almost all CommonLibF4 updates are in [libxse/commonlibf4](https://github.com/libxse/commonlibf4), which doesn't
+   support VR.
+
+It keeps upstream's names: the CMake target `CommonLibF4::CommonLibF4` and the namespaces `RE`, `REL` and `F4SE`.
+[FO4-CommonFramework](https://github.com/ArthurHub/FO4-CommonFramework) is built on it.
+
+
+## Builds
+
+The `ENABLE_FALLOUT_*` options pick the runtimes a build supports:
+
+- **VR** (`ENABLE_FALLOUT_VR` alone): every type has VR's layout.
+- **Flat** (`ENABLE_FALLOUT_F4`, `ENABLE_FALLOUT_NG` and `ENABLE_FALLOUT_AE`): 1.10.163, 1.10.984 and 1.11.x in one
+  build. Its 1.11.x IDs are checked on 1.11.240 alone.
+- **Cross** (VR with a flat runtime, which defines `FALLOUT_CROSS_VR`): one DLL for all of them. Each type keeps one game's layout,
+  and only the accessors that switch at runtime (`GetRuntimeData`, `RelocateMember`) read the right field on both.
 
 
 ## What works on VR
@@ -20,20 +35,34 @@ the game reads), `VRWorldData` (the room rotation turning uses), `VRRenderCamera
 hook, each with what the unpatched game has there).
 
 
+## Tools
+
+- [VRAddressCheck](VRAddressCheck/README.md): checks every address on Fallout 4 VR against a decrypted exe and the VR
+  address library, and reports the `// VR:` tags.
+- [AEAddressMatch](AEAddressMatch/README.md): gives each relocation its 1.11.x Address Library ID, matched offline
+  from the 1.10.984 and 1.11.x exes.
+- `AddressLibDecoder`: writes an Address Library `.bin` out as a text list of IDs and offsets.
+- `AddressLibGen`: builds Address Library `.bin` files from ID and offset mappings.
+- `RTTIDump`: an F4SE plugin that dumps the running game's RTTI and NiRTTI into ID headers (`NiRTTI_IDs.h`).
+
+
 ## General Requirements
 
-- [Visual Studio Community](https://visualstudio.microsoft.com/vs/preview/)
-- [clang-format 12.0.0](https://github.com/llvm/llvm-project/releases)
-- [CMake](https://cmake.org/)
-- [vcpkg](https://github.com/microsoft/vcpkg)
+- [Visual Studio](https://visualstudio.microsoft.com/) 2022 or 2026, x64 with the C++ desktop workload
+- [CMake](https://cmake.org/) 3.21+ and [Ninja](https://ninja-build.org/), which the presets use
+- [vcpkg](https://github.com/microsoft/vcpkg), found by `VCPKG_INSTALLATION_ROOT`
+- [pre-commit](https://pre-commit.com/), which formats with clang-format 16 and runs the repo's checks:
+  `pre-commit install` once after cloning
 
 
 ## F4SE Plugin Requirements
 
 ### End User Dependencies
 
-- [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879)
-- [F4SEVR](https://f4se.silverlock.org/)
+- VR: [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879) and
+  [F4SEVR](https://f4se.silverlock.org/)
+- Flat: [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) and
+  [F4SE](https://f4se.silverlock.org/)
 
 ### Development
 

@@ -1692,13 +1692,13 @@ namespace RE
 	};
 	static_assert(sizeof(Actor) == 0x490);
 	// f4sevr-port: lock down field offsets confirmed against f4sevr Forms.h.
-	// Note: f4sevr names the field at 0x428 `equipData` (typed `ActorEquipData*`); CommonLibF4VR
+	// Note: f4sevr names the field at 0x428 `equipData` (typed `ActorEquipData*`); FO4-CommonLib
 	// names it `biped` (typed `BSTSmartPointer<BipedAnim>`). Both refer to the same 8-byte field —
-	// f4sevr's `ActorEquipData` and CommonLibF4VR's `BipedAnim` describe the same biped/equip slot data.
+	// f4sevr's `ActorEquipData` and FO4-CommonLib's `BipedAnim` describe the same biped/equip slot data.
 	static_assert(offsetof(Actor, race) == 0x418);
 	static_assert(offsetof(Actor, biped) == 0x428);
 
-	// f4sevr-port: niFlags @ 0x2D0 (CommonLibF4VR-named) is what f4sevr/f4se SDK calls `actorFlags`.
+	// f4sevr-port: niFlags @ 0x2D0 (FO4-CommonLib-named) is what f4sevr/f4se SDK calls `actorFlags`.
 	// The SDK declares only a single named bit on this field (kFlag_Teammate at bit 26) plus the
 	// IsPlayerTeammate() accessor. Other bits are unnamed there. We expose the same enum + accessor
 	// as a free function-style helper so VR mods previously using F4SEVR::Actor can migrate.
@@ -1716,7 +1716,7 @@ namespace RE
 
 	// f4sevr-port: f4sevr SDK GameReferences.cpp:39 — finds the equipped stack's ExtraDataList
 	// for the item in the given biped slot. Returns true if found and writes through a_outExtraData.
-	// Ported logic over CommonLibF4VR's BGSInventoryList::ForEachStack and the BIPOBJECT array.
+	// Ported logic over FO4-CommonLib's BGSInventoryList::ForEachStack and the BIPOBJECT array.
 	//
 	// Slot indices are values of BIPED_OBJECT (0..kTotal=44). f4sevr uses ActorEquipData::kMaxSlots
 	// which equals BIPED_OBJECT::kTotal in this codebase.
@@ -1733,7 +1733,7 @@ namespace RE
 		if (!biped) {
 			return false;
 		}
-		// f4sevr's `slots[i].item` (TESForm*) ≡ CommonLibF4VR's `object[i].parent.object` (TESForm*).
+		// f4sevr's `slots[i].item` (TESForm*) ≡ FO4-CommonLib's `object[i].parent.object` (TESForm*).
 		const auto* slotItem = biped->object[a_slotIndex].parent.object;
 		if (!slotItem || !a_actor.inventoryList) {
 			return false;
@@ -1741,7 +1741,7 @@ namespace RE
 
 		a_actor.inventoryList->ForEachStack(
 			[slotItem](BGSInventoryItem& a_invItem) {
-				// CommonLibF4VR types invItem.object as TESBoundObject*; compare by base TESForm*.
+				// FO4-CommonLib types invItem.object as TESBoundObject*; compare by base TESForm*.
 				return static_cast<const TESForm*>(a_invItem.object) == slotItem;
 			},
 			[a_outExtraData](BGSInventoryItem& /*a_invItem*/, BGSInventoryItem::Stack& a_stack) {

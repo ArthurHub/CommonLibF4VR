@@ -912,7 +912,7 @@ namespace RE
 		std::uint16_t                            inGameFormFlags;  // 18
 		REX::EnumSet<ENUM_FORM_ID, std::uint8_t> formType;         // 1A
 
-		// f4sevr-port: named bits on `formFlags`. CommonLibF4VR exposes these via virtual
+		// f4sevr-port: named bits on `formFlags`. FO4-CommonLib exposes these via virtual
 		// accessors (GetKnown, GetDelete, etc.) but the constants themselves were unnamed.
 		// f4sevr SDK GameForms.h:459-463 names these five.
 		enum FormFlags : std::uint32_t
