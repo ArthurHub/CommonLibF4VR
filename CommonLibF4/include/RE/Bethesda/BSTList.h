@@ -217,8 +217,8 @@ namespace RE
 		[[nodiscard]] const_iterator cbefore_begin() const noexcept { return before_begin(); }
 
 		[[nodiscard]] iterator       begin() noexcept { return !empty() ? iterator{ this, std::addressof(_root) } : end(); }
-		[[nodiscard]] const_iterator begin() const noexcept { mutable_reference().begin(); }
-		[[nodiscard]] const_iterator cbegin() const noexcept { begin(); }
+		[[nodiscard]] const_iterator begin() const noexcept { return mutable_reference().begin(); }
+		[[nodiscard]] const_iterator cbegin() const noexcept { return begin(); }
 
 		[[nodiscard]] iterator       end() noexcept { return iterator{ this, nullptr }; }
 		[[nodiscard]] const_iterator end() const noexcept { return mutable_reference().end(); }
