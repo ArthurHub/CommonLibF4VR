@@ -1489,7 +1489,14 @@ namespace RE
 			kLoading,
 			kLoaded,
 			kDetaching,
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+			// FO4VR has no attach queued state, so there kAttaching is 6 and kAttached 7, and the cross build's values
+			// are flat's. Read from the writes and compares of cellState (byte 0x44): flat 1.10.163, 1.10.984 and
+			// 1.11.240 write 0 to 8 and compare with 8 some 200 times; Fallout4VR.exe writes 0 to 7 and compares with 7
+			// as often, the code that writes 7 and 8 on flat (0x3B1B6E, 0x3B9C6A) writing 6 and 7 on VR (0x39823E,
+			// 0x3A033A), and flat's one write of 6 (0x1D354D) has no match there.
 			kAttachQueued,
+#endif
 			kAttaching,
 			kAttached
 		};
