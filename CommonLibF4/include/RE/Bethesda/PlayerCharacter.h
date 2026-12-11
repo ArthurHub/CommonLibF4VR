@@ -486,6 +486,16 @@ namespace RE
 			return func(this);
 		}
 
+		// The targets the compass shows for a quest (questTargets), read under questTargetLock, as the console's movetoqt
+		// reads them; false, and a_targets untouched, where the player has none for it. The array is the player's, and
+		// the game rebuilds it as the quest's objectives change: it is read on the game thread and not kept.
+		bool GetQuestTargetArray(TESQuest*& a_quest, QuestTargetArray*& a_targets)
+		{
+			using func_t = decltype(&PlayerCharacter::GetQuestTargetArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(733240, 2232999) };  // VR: tested
+			return func(this, a_quest, a_targets);
+		}
+
 		// Whether god mode is in effect: forced by bForceGodMode:VR, or on (SetGodMode) outside Survival, where the engine ignores it.
 		bool IsGodMode()
 		{

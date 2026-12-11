@@ -15,7 +15,7 @@
 namespace RE
 {
 	class BGSBaseAlias;
-	class BGSQuestObjective;
+	class BGSKeyword;
 	class BGSRegisteredStoryEvent;
 	class BGSStoryEvent;
 	class BGSStoryManagerTreeForm;
@@ -23,7 +23,7 @@ namespace RE
 	class BGSStoryManagerQuestNode;
 	class QueuedPromoteQuestTask;
 	class TESFile;
-	class TESQuestStage;
+	class TESQuest;
 
 	class __declspec(novtable) BGSStoryManagerTreeVisitor
 	{
@@ -68,16 +68,169 @@ namespace RE
 	};
 	static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28);
 
+	// QUEST_DATA::flags
+	enum class QuestFlag : std::uint16_t
+	{
+		kEnabled = 0x1,  // running; the console's stopquest clears it
+		kCompleted = 0x2,
+		kAddIdleToHello = 0x4,
+		kAllowRepeatStages = 0x8,
+		kStartsEnabled = 0x10,
+		kDisplayedInHUD = 0x20,
+		kFailed = 0x40,
+		kStageWait = 0x80,
+		kRunOnce = 0x100,
+		kExcludedFromExport = 0x200,
+		kWarnOnAliasFillFailure = 0x400,
+		kActive = 0x800,
+		kRepeatsConditions = 0x1000,
+		kKeepInstance = 0x2000,
+		kWantDormant = 0x4000,
+		kHasDialogueData = 0x8000
+	};
+
+	// QUEST_DATA::questType, the Pip-Boy's quest groups
+	enum class QUEST_TYPE : std::int8_t
+	{
+		kNone = 0x0,
+		kMainquest = 0x1,
+		kBrotherhood = 0x2,
+		kInstitute = 0x3,
+		kMinutemen = 0x4,
+		kRailroad = 0x5,
+		kMiscellaneous = 0x6,
+		kSidequests = 0x7,
+		kDLC01 = 0x8,
+		kDLC02 = 0x9,
+		kDLC03 = 0xA
+	};
+
 	struct QUEST_DATA
 	{
 	public:
 		// members
 		float         questDelayTime;  // 00
-		std::uint16_t flags;           // 04
+		std::uint16_t flags;           // 04 QuestFlag
 		std::int8_t   priority;        // 06
-		std::int8_t   questType;       // 07
+		std::int8_t   questType;       // 07 QUEST_TYPE
 	};
 	static_assert(sizeof(QUEST_DATA) == 0x8);
+
+	// A stage's index and flags (QSDT), its stage's at 0x18.
+	struct QUEST_STAGE_DATA
+	{
+	public:
+		enum class Flag : std::uint8_t
+		{
+			kDone = 0x1,
+			kStartUp = 0x2,
+			kShutDown = 0x4,
+			kKeepInstance = 0x8
+		};
+
+		// members
+		std::uint16_t index;  // 00
+		std::uint8_t  flags;  // 02 Flag
+	};
+	static_assert(sizeof(QUEST_STAGE_DATA) == 0x4);
+
+	// An item of a stage (a log entry and its fragment). Only its first members are known, so it is reached through its
+	// stage, never made.
+	class TESQuestStageItem
+	{
+	public:
+		// members
+		std::byte    pad00[0x15];  // 00
+		std::uint8_t index;        // 15 GetStageItem's key, what GetJournalTextForStageItem takes
+		bool         hasLogEntry;  // 16 GetJournalTextForStageItem reads the log entry only where it is set
+	};
+
+	// A quest's stage (TESQuest::stages). Only its first members are known, so it is reached through its quest, never made.
+	class TESQuestStage
+	{
+	public:
+		[[nodiscard]] bool IsDone() const noexcept { return (data.flags & static_cast<std::uint8_t>(QUEST_STAGE_DATA::Flag::kDone)) != 0; }
+
+		// members
+		BSTArray<TESQuestStageItem*> items;  // 00
+		QUEST_STAGE_DATA             data;   // 18
+	};
+
+	// An objective's state (BGSQuestObjective::state): Dormant until the quest shows it.
+	enum class QUEST_OBJECTIVE_STATE : std::int32_t
+	{
+		kDormant = 0x0,
+		kDisplayed = 0x1,
+		kCompleted = 0x2,
+		kCompletedDisplayed = 0x3,
+		kFailed = 0x4,
+		kFailedDisplayed = 0x5
+	};
+
+	// Where a quest's objective points the compass (QSTA): an alias's reference, filled into target as the game updates
+	// the player's quest targets.
+	class TESQuestTarget
+	{
+	public:
+		class REF_DATA
+		{
+		public:
+			// The reference the target points to, as the console's movetoqt reads it, which passes true; a null handle
+			// where there is none.
+			ObjectRefHandle* GetReference(ObjectRefHandle* a_result, bool a_arg)
+			{
+				using func_t = decltype(&REF_DATA::GetReference);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1237673, 2208083) };  // VR: tested
+				return func(this, a_result, a_arg);
+			}
+
+			// members
+			std::byte       teleportPath[0x50];  // 00 TeleportPath
+			ObjectRefHandle reference;           // 50
+		};
+
+		// members
+		std::uint8_t        flags;        // 00
+		TESCondition        conditions;   // 08
+		std::uint32_t       targetAlias;  // 10
+		BGSKeyword*         keyword;      // 18
+		BSTArray<REF_DATA*> target;       // 20 movetoqt reads the first
+	};
+	static_assert(sizeof(TESQuestTarget) == 0x38);
+
+	// The targets the compass shows for one quest (PlayerCharacter::GetQuestTargetArray).
+	class QuestTargetArray :
+		public BSTArray<TESQuestTarget*>  // 00
+	{
+	public:
+		// members
+		std::uint64_t nextRepath;  // 18
+	};
+	static_assert(sizeof(QuestTargetArray) == 0x20);
+
+	class BGSQuestObjective
+	{
+	public:
+		// Sets the state as the console's setobjectivecompleted and setobjectivedisplayed do. The game does nothing
+		// unless the owner quest is enabled or waits on a stage (QuestFlag::kStageWait).
+		void SetState(QUEST_OBJECTIVE_STATE a_state)
+		{
+			using func_t = decltype(&BGSQuestObjective::SetState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(140278, 2206662) };  // VR: tested
+			return func(this, a_state);
+		}
+
+		// members
+		BGSLocalizedString displayText;  // 00 with its aliases' tokens: BGSQuestInstanceText::ParseString fills them in
+		TESQuest*          ownerQuest;   // 08
+		TESQuestTarget**   targets;      // 10
+		std::uint32_t      numTargets;   // 18
+		std::uint16_t      index;        // 1C
+		bool               initialized;  // 1E
+		std::int8_t        state;        // 1F QUEST_OBJECTIVE_STATE
+		std::uint32_t      flags;        // 20
+	};
+	static_assert(sizeof(BGSQuestObjective) == 0x28);
 
 	class BGSQuestInstanceText
 	{
@@ -103,7 +256,7 @@ namespace RE
 		static void ParseString(BSStringT<char>* a_inOutText, const TESQuest* a_quest, std::uint32_t a_instanceID)
 		{
 			using func_t = decltype(&BGSQuestInstanceText::ParseString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(141681, 2206630) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(141681, 2206630) };  // VR: tested
 			return func(a_inOutText, a_quest, a_instanceID);
 		}
 
@@ -128,6 +281,71 @@ namespace RE
 		struct AliasesAccess;
 		struct ListObjectivesAccess;
 		struct ListStagesAccess;
+
+		[[nodiscard]] bool       HasFlag(QuestFlag a_flag) const noexcept { return (data.flags & static_cast<std::uint16_t>(a_flag)) != 0; }
+		[[nodiscard]] QUEST_TYPE GetType() const noexcept { return static_cast<QUEST_TYPE>(data.questType); }
+
+		// Starts the quest as the console's startquest does, which passes a_startNow true and leaves out a quest the story
+		// manager starts on an event (eventID not -1): a quest already running answers true; one of kRunOnce that has run
+		// answers false; else the story teller starts it up (BGSStoryTeller::BeginStartUpQuest) and it runs at once.
+		// a_started is whether a start-up began or is under way.
+		bool EnsureQuestStarted(bool& a_started, bool a_startNow)
+		{
+			using func_t = decltype(&TESQuest::EnsureQuestStarted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(966433, 2207742) };  // VR: tested
+			return func(this, a_started, a_startNow);
+		}
+
+		// The objective of an index, or null.
+		[[nodiscard]] BGSQuestObjective* GetObjective(std::uint32_t a_index)
+		{
+			using func_t = decltype(&TESQuest::GetObjective);
+			static REL::Relocation<func_t> func{ REL::RelocationID(295135, 2207719) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		// Writes a stage item's log entry to a_text, emptied first; left empty where the stage, the item or its entry is
+		// missing (TESQuestStageItem::hasLogEntry). The text is the plugin's, its aliases' tokens left in.
+		void GetJournalTextForStageItem(BSStringT<char>& a_text, std::uint16_t a_stage, std::uint8_t a_item)
+		{
+			using func_t = decltype(&TESQuest::GetJournalTextForStageItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(139753, 2207825) };  // VR: tested
+			return func(this, a_text, a_stage, a_item);
+		}
+
+		[[nodiscard]] bool IsStageDone(std::uint16_t a_stage)
+		{
+			using func_t = decltype(&TESQuest::IsStageDone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(845755, 2207744) };  // VR: tested
+			return func(this, a_stage);
+		}
+
+		// Puts the quest back to its start, as the console's resetquest does first: its stages and objectives undone and its
+		// aliases cleared. The console then starts it up again where it starts enabled and is not running, or shuts it
+		// down where it runs and does not (BGSStoryTeller).
+		void ResetQuest()
+		{
+			using func_t = decltype(&TESQuest::ResetQuest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1243411, 2207747) };  // VR: tested
+			return func(this);
+		}
+
+		// Sets or clears kCompleted, as the console's completequest does (true): it neither stops the quest nor runs a stage.
+		void SetCompleted(bool a_completed)
+		{
+			using func_t = decltype(&TESQuest::SetCompleted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(437285, 2207732) };  // VR: tested
+			return func(this, a_completed);
+		}
+
+		// Sets or clears kEnabled and marks the quest changed for the save; the console's stopquest clears it on a running
+		// quest, which stops it at once.
+		void SetEnabled(bool a_enabled)
+		{
+			using func_t = decltype(&TESQuest::SetEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1276838, 2207727) };  // VR: tested
+			return func(this, a_enabled);
+		}
 
 		bool SetStage(std::uint16_t a_stage)
 		{
@@ -239,4 +457,33 @@ namespace RE
 		const BGSRegisteredStoryEvent* event;  // 60
 	};
 	static_assert(sizeof(BGSStoryManagerEventNode) == 0x68);
+
+	// The story manager's quest starter. Only its functions are known, so it is reached through GetSingleton, never made.
+	class BGSStoryTeller
+	{
+	public:
+		[[nodiscard]] static BGSStoryTeller* GetSingleton()
+		{
+			// the pointer the console's resetquest reads
+			static REL::Relocation<BGSStoryTeller**> singleton{ REL::RelocationID(562259, 2689008, 562259, 4796298) };  // VR: tested
+			return *singleton;
+		}
+
+		// Starts a quest up: its aliases filled and its start-up stage run; it runs at once.
+		void BeginStartUpQuest(TESQuest* a_quest)
+		{
+			using func_t = decltype(&BGSStoryTeller::BeginStartUpQuest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(648186, 2214209) };  // VR: tested
+			return func(this, a_quest);
+		}
+
+		// Shuts a quest down: its shut-down stage set at once (kStageWait while it runs), and the quest stopped on a later
+		// frame.
+		void BeginShutDownQuest(TESQuest* a_quest)
+		{
+			using func_t = decltype(&BGSStoryTeller::BeginShutDownQuest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(900296, 2214210) };  // VR: tested
+			return func(this, a_quest);
+		}
+	};
 }
