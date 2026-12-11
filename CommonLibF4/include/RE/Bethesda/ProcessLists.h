@@ -35,6 +35,15 @@ namespace RE
 			return func(this, a_hostileActorArray);
 		}
 
+		// Drops every actor's cached fight reaction, so a faction reaction just changed (TESFaction::SetFactionFightReaction)
+		// is read again; Papyrus Faction.SetAlly and SetEnemy call it after setting theirs.
+		void ClearCachedFactionFightReactions()
+		{
+			using func_t = decltype(&ProcessLists::ClearCachedFactionFightReactions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1182099, 2234112) };  // VR: tested
+			return func(this);
+		}
+
 		// Every loaded actor within a_radius of the world point, through the engine, so ProcessLists' own actor
 		// arrays are not read.
 		void GetActorsWithinRangeOfPoint(const NiPoint3& a_point, float a_radius, BSScrapArray<NiPointer<Actor>>& a_outActors)

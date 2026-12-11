@@ -14,6 +14,14 @@ namespace RE
 	struct FACTION_DATA
 	{
 	public:
+		// The flags the player's standing with the faction keeps, as Papyrus Faction.IsPlayerExpelled and the engine's
+		// TESFaction::GetPCAnEnemy read them.
+		enum Flag : std::uint32_t
+		{
+			kPlayerExpelled = 1 << 2,
+			kPlayerEnemy = 1 << 3
+		};
+
 		// members
 		std::uint32_t flags;  // 0
 	};
@@ -94,6 +102,44 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESFaction };
 		static constexpr auto VTABLE{ VTABLE::TESFaction };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kFACT };
+
+		// Whether the player is an enemy of the faction, as Papyrus Faction.IsPlayerEnemy answers: kPlayerEnemy, which this
+		// clears (and answers false) once the time it was set for (enemyFlagTimeStamp) has passed.
+		[[nodiscard]] bool GetPCAnEnemy()
+		{
+			using func_t = decltype(&TESFaction::GetPCAnEnemy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(586385, 2207180) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsPlayerExpelled() const noexcept { return (data.flags & FACTION_DATA::kPlayerExpelled) != 0; }
+
+		// Makes the player an enemy of the faction or not, as Papyrus Faction.SetPlayerEnemy does, which passes a_arg true.
+		void SetPCAnEnemy(bool a_enemy, bool a_arg)
+		{
+			using func_t = decltype(&TESFaction::SetPCAnEnemy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(665891, 2207181) };  // VR: tested
+			return func(this, a_enemy, a_arg);
+		}
+
+		// Sets or clears a FACTION_DATA flag and marks the form changed for the save; Papyrus Faction.SetPlayerExpelled
+		// is SetFlag(kPlayerExpelled, a_expelled).
+		void SetFlag(std::uint32_t a_flag, bool a_set)
+		{
+			using func_t = decltype(&TESFaction::SetFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1046372, 2207201) };  // VR: tested
+			return func(this, a_flag, a_set);
+		}
+
+		// Sets this faction's fight reaction toward another and marks it changed for the save (one way only). Papyrus
+		// Faction.SetAlly and SetEnemy call it both ways (kAlly or kFriend, kEnemy or kNeutral), then
+		// ProcessLists::ClearCachedFactionFightReactions.
+		void SetFactionFightReaction(TESFaction* a_faction, FIGHT_REACTION a_reaction)
+		{
+			using func_t = decltype(&TESFaction::SetFactionFightReaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1408390, 2207190) };  // VR: tested
+			return func(this, a_faction, a_reaction);
+		}
 
 		// members
 		BSTHashMap<const TESNPC*, std::uint32_t>* crimeGoldMap;           // 50

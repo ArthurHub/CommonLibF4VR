@@ -1897,6 +1897,21 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESReactionForm };
 		static constexpr auto VTABLE{ VTABLE::TESReactionForm };
 
+		// The fight reaction toward a form (a faction or a race), kNeutral where the list has none, as the engine's
+		// TESReactionForm::GetFactionCombatRelation reads it; Papyrus Faction.GetFactionReaction reports kFriend as
+		// kNeutral, this does not.
+		[[nodiscard]] FIGHT_REACTION GetFightReaction(const TESForm* a_form) const noexcept
+		{
+			if (a_form) {
+				for (const auto* entry : reactionList) {
+					if (entry && entry->form == a_form) {
+						return entry->fightReaction;
+					}
+				}
+			}
+			return FIGHT_REACTION::kNeutral;
+		}
+
 		// members
 		BSSimpleList<GROUP_REACTION*> reactionList;   // 08
 		std::int8_t                   groupFormType;  // 18
