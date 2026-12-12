@@ -19,6 +19,15 @@ namespace RE
 			return *singleton;
 		}
 
+		// Queues the repair of a workshop item, as Papyrus ObjectReference.Repair does: nothing for a reference that is
+		// not a workshop item (Workshop::IsWorkshopItem). VR has no Address Library ID for it.
+		void QueueWorkshopItemRepair(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueWorkshopItemRepair);
+			static REL::Relocation<func_t> func{ REL::VariantID(1327804, 2229303, 0xDAFBF0) };  // VR: checked (called; not yet seen mending an attack's damage)
+			return func(this, a_ref);
+		}
+
 		// Queues the combatant starting combat with the target, applied on the engine's schedule a frame or more
 		// later rather than at once; a_commandAlly as Papyrus Actor.StartCombat's abCommandAlly.
 		void QueueActorStartCombat(Actor& a_combatant, Actor& a_target, bool a_commandAlly)

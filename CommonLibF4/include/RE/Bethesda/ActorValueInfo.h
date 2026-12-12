@@ -214,6 +214,19 @@ namespace RE
 		using ModifiedCallback_t = void(Actor* a_actor, const ActorValueInfo& a_info, float a_originalValue, float a_delta, Actor* a_actorSource);
 		using DerivationFunction_t = float(const ActorValueOwner* a_actor, const ActorValueInfo& a_info);
 
+		// The flags and the type where each game lays them out: VR's members before them take 0x40 less, so VR reads the
+		// flags at 0x16C and the type at 0x170 (VR 0x1414B2208, Papyrus GetWorkshopResourceObjects' walk of the resource
+		// actor values), where the members below are flat's.
+		[[nodiscard]] REX::EnumSet<ActorValue::Flags, std::int32_t> GetFlags() const noexcept
+		{
+			return REL::RelocateMember<const REX::EnumSet<ActorValue::Flags, std::int32_t>>(this, 0x1AC, 0x16C);
+		}
+
+		[[nodiscard]] ActorValue::AVType GetAVType() const noexcept
+		{
+			return REL::RelocateMember<const REX::EnumSet<ActorValue::AVType, std::int32_t>>(this, 0x1B0, 0x170).get();
+		}
+
 		// members
 		std::function<ModifiedCallback_t>              modifiedCallback;          // 048
 		BSStringT<char>                                formEditorID;              // 088

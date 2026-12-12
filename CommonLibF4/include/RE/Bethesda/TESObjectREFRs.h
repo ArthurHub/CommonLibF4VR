@@ -959,11 +959,12 @@ namespace RE
 			return func(this, a_point);
 		}
 
-		void SetLinkedRef(Actor* a_actor, BGSKeyword* a_keyword)
+		// Links this reference to another by a keyword, as Papyrus ObjectReference.SetLinkedRef; none unlinks it.
+		void SetLinkedRef(TESObjectREFR* a_ref, BGSKeyword* a_keyword)
 		{
 			using func_t = decltype(&TESObjectREFR::SetLinkedRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(192840, 2202684) };
-			return func(this, a_actor, a_keyword);
+			static REL::Relocation<func_t> func{ REL::RelocationID(192840, 2202684) };  // VR: tested
+			return func(this, a_ref, a_keyword);
 		}
 
 		// Sets the reference's 3D without the extra work of the Set3D virtual (queued 3D tasks).

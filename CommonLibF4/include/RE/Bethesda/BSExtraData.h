@@ -347,6 +347,45 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraReferenceHandles) == 0x20);
 
+	// The references linked to this one (each one's ExtraLinkedRef names it), by their keyword, as the engine's
+	// ExtraDataList::ForEachLinkedRefChild walks them: a small array of 16-byte entries, its one element in place while
+	// the capacity's high bit is set, else on the heap (VR 0x140236000 reads it so).
+	class __declspec(novtable) ExtraLinkedRefChildren :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLinkedRefChildren };
+		static constexpr auto VTABLE{ VTABLE::ExtraLinkedRefChildren };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLinkedRefChildren };
+
+		struct LinkedChild
+		{
+		public:
+			// members
+			BGSKeyword*     keyword;  // 00
+			ObjectRefHandle child;    // 08
+		};
+		static_assert(sizeof(LinkedChild) == 0x10);
+
+		// The children, in place or on the heap.
+		[[nodiscard]] std::span<const LinkedChild> Children() const noexcept
+		{
+			const auto* data = (capacity & IN_PLACE) != 0 ? reinterpret_cast<const LinkedChild*>(storage) : *reinterpret_cast<const LinkedChild* const*>(storage);
+			return { data, size };
+		}
+
+		// members
+		std::uint32_t capacity;     // 18
+		std::uint32_t pad1C;        // 1C
+		std::byte     storage[16];  // 20 the one child in place, or the pointer to the children on the heap
+		std::uint32_t size;         // 30
+
+	private:
+		static constexpr std::uint32_t IN_PLACE = 0x80000000;
+	};
+	static_assert(offsetof(ExtraLinkedRefChildren, storage) == 0x20);
+	static_assert(offsetof(ExtraLinkedRefChildren, size) == 0x30);
+
 	class __declspec(novtable) ExtraHealth :
 		public BSExtraData  // 00
 	{

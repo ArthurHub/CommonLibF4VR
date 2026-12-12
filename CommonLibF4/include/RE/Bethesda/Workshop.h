@@ -200,7 +200,7 @@ namespace RE
 		[[nodiscard]] inline TESObjectREFR* FindNearestValidWorkshop(const TESObjectREFR& a_refr)
 		{
 			using func_t = decltype(&Workshop::FindNearestValidWorkshop);
-			static REL::Relocation<func_t> func{ REL::RelocationID(905705, 2194970) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(905705, 2194970) };  // VR: tested
 			return func(a_refr);
 		}
 
