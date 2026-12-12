@@ -24,7 +24,7 @@ namespace RE
 		void QueueWorkshopItemRepair(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueWorkshopItemRepair);
-			static REL::Relocation<func_t> func{ REL::VariantID(1327804, 2229303, 0xDAFBF0) };  // VR: checked (called; not yet seen mending an attack's damage)
+			static REL::Relocation<func_t> func{ REL::VariantID(1327804, 2229303, 0xDAFBF0) };  // VR: tested
 			return func(this, a_ref);
 		}
 
