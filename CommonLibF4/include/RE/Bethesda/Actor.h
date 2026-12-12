@@ -1596,6 +1596,20 @@ namespace RE
 			return func(this, a_faction, a_rank);
 		}
 
+		// Sets the relationship rank between this actor and a_other, -4 (archnemesis) to 4 (lover), as Papyrus
+		// Actor.SetRelationshipRank does: the relationship of their base records, the player's ownership factions where
+		// one of them is the player, their cached fight reaction cleared, and the story manager's change rank event. It
+		// calls the Papyrus native itself, with no virtual machine, which the native reads only to report a missing actor.
+		void SetRelationshipRank(Actor* a_other, std::int32_t a_rank)
+		{
+			if (!a_other) {
+				return;
+			}
+			using func_t = void(void*, std::uint32_t, Actor*, Actor*, std::int32_t);
+			static REL::Relocation<func_t*> func{ REL::VariantID(263839, 2251652, 0x140FD20) };  // VR: tested
+			return func(nullptr, 0, this, a_other, a_rank);
+		}
+
 		void SetHeading(float a_angle)
 		{
 			using func_t = decltype(&Actor::SetHeading);

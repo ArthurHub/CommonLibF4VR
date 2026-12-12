@@ -967,6 +967,17 @@ namespace RE
 			return func(this, a_ref, a_keyword);
 		}
 
+		// Moves this reference to a_position and a_angle (radians) in a_cell, or a_worldSpace's for an exterior, as Papyrus
+		// ObjectReference.MoveTo does once its target is loaded (GameScript's MoveObjectTo): an actor stops what it does,
+		// drops its path and warps there; the player is queued to move to a_target, the reference moved to; any other
+		// reference is placed and moved to the new cell. A cell that is not loaded is left for the reference to load in.
+		void MoveTo(ObjectRefHandle& a_target, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, NiPoint3 a_position, NiPoint3 a_angle)
+		{
+			using func_t = void(TESObjectREFR&, ObjectRefHandle&, TESObjectCELL*, TESWorldSpace*, NiPoint3&, NiPoint3&);
+			static REL::Relocation<func_t*> func{ REL::RelocationID(1332434, 2254251) };  // VR: tested
+			return func(*this, a_target, a_cell, a_worldSpace, a_position, a_angle);
+		}
+
 		// Sets the reference's 3D without the extra work of the Set3D virtual (queued 3D tasks).
 		void Set3DSimple(NiAVObject* a_object, bool a_unk)
 		{
